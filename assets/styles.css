@@ -232,6 +232,8 @@ p { margin: 0; }
 .r-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
 .r-list li { padding-inline-start: 1.8rem; position: relative; }
 .r-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .55em; width: 16px; height: 6px; background: var(--blue); }
+.r-guide { margin-block-start: 1.4rem; }
+.r-guide a { font-weight: 700; }
 .r-next { margin-block-start: 1.4rem; font-weight: 600; }
 .result .btn { margin-block-start: 1.2rem; }
 .r-fine { margin-block-start: 1.2rem; font-size: var(--t-small); }
@@ -387,9 +389,9 @@ p { margin: 0; }
 .guide h1 { font-size: clamp(2.25rem, 4.4vw, 4.25rem); max-width: 16ch; }
 .guide-lede { margin-block-start: 1rem; font-size: var(--t-lead); color: var(--ink-2); line-height: 1.4; }
 .guide h2 { margin-block: 2.6rem .9rem; font-size: var(--t-sub); }
-.guide-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
-.guide-steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 1rem; align-items: start; }
-.guide-steps li::before { content: ""; height: 6px; background: var(--blue); margin-block-start: .6em; }
+.guide-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; counter-reset: step; }
+.guide-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+.guide-steps li::before { counter-increment: step; content: counter(step); color: var(--blue); font-weight: 800; font-size: 1.35em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .guide-stop { margin-block-start: 2.4rem; background: var(--paper-2); padding: clamp(1.2rem, 2.6vw, 1.8rem); }
 .guide-stop h2 { margin: 0 0 .5rem; }
 .guide-stop p { color: var(--ink-2); }

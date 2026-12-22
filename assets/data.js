@@ -96,6 +96,10 @@ const UI = {
     "en": "Try this first",
     "ar": "جرب هذا أولا"
   },
+  "fullGuide": {
+    "en": "The whole guide",
+    "ar": "الدليل كاملا"
+  },
   "actNow": {
     "en": "Urgent",
     "ar": "عاجل"
@@ -579,6 +583,7 @@ const TRIAGE = {
   "answers": {
     "laptop:dead": {
       "urgency": "normal",
+      "guide": "laptop-will-not-turn-on",
       "likely": {
         "en": "Usually the charger, the battery or the power circuit on the board.",
         "ar": "في الغالب الشاحن أو البطارية أو دائرة الكهرباء في اللوحة الأم."
@@ -600,6 +605,7 @@ const TRIAGE = {
     },
     "laptop:noscreen": {
       "urgency": "normal",
+      "guide": "laptop-will-not-turn-on",
       "likely": {
         "en": "Often the screen, its cable or the memory rather than the whole machine.",
         "ar": "كثيرا ما تكون المشكلة في الشاشة أو سلكها أو الذاكرة، لا في الجهاز كله."
@@ -613,6 +619,7 @@ const TRIAGE = {
     },
     "laptop:slow": {
       "urgency": "low",
+      "guide": "computer-is-very-slow",
       "likely": {
         "en": "Nearly always a full or failing drive, too many programs starting with it, or an old mechanical drive.",
         "ar": "في الغالب قرص ممتلئ أو بدأ يتلف، أو برامج كثيرة تعمل مع تشغيله، أو قرص قديم من نوع HDD."
@@ -630,6 +637,7 @@ const TRIAGE = {
     },
     "laptop:hot": {
       "urgency": "normal",
+      "guide": "laptop-overheating",
       "likely": {
         "en": "Dust in the vents and dried thermal paste. It is very common in hot climates and gets worse every summer.",
         "ar": "غبار في الفتحات ومعجون حراري جف، وهذا شائع في الأجواء الحارة ويزيد كل صيف."
@@ -647,6 +655,7 @@ const TRIAGE = {
     },
     "laptop:crash": {
       "urgency": "normal",
+      "guide": "blue-screen-and-restarts",
       "likely": {
         "en": "A driver, the memory, or a drive that is starting to fail.",
         "ar": "برنامج تعريف أو الذاكرة أو قرص بدأ يتلف."
@@ -660,6 +669,7 @@ const TRIAGE = {
     },
     "laptop:liquid": {
       "urgency": "urgent",
+      "guide": "liquid-spilled-on-laptop",
       "likely": {
         "en": "Liquid keeps damaging the board for as long as there is power on it.",
         "ar": "السائل يتلف اللوحة ما دامت الكهرباء فيها."
@@ -685,6 +695,7 @@ const TRIAGE = {
     },
     "laptop:files": {
       "urgency": "urgent",
+      "guide": "recover-deleted-files",
       "likely": {
         "en": "Either a deleted file that can still be brought back, or a drive that is failing.",
         "ar": "إما ملف محذوف ما زال استرجاعه ممكنا وإما قرص بدأ يتلف."
@@ -736,6 +747,7 @@ const TRIAGE = {
     },
     "desktop:slow": {
       "urgency": "low",
+      "guide": "computer-is-very-slow",
       "likely": {
         "en": "A full or failing drive, too many programs starting with it, or an old mechanical drive.",
         "ar": "قرص ممتلئ أو بدأ يتلف، أو برامج كثيرة تعمل مع تشغيله، أو قرص قديم من نوع HDD."
@@ -766,6 +778,7 @@ const TRIAGE = {
     },
     "desktop:crash": {
       "urgency": "normal",
+      "guide": "blue-screen-and-restarts",
       "likely": {
         "en": "The memory, the power supply, heat, or a failing drive.",
         "ar": "الذاكرة أو مزود الطاقة أو الحرارة أو قرص بدأ يتلف."
@@ -779,6 +792,7 @@ const TRIAGE = {
     },
     "desktop:files": {
       "urgency": "urgent",
+      "guide": "recover-deleted-files",
       "likely": {
         "en": "Either a deleted file that is still on the drive, or a drive that is failing.",
         "ar": "إما ملف محذوف ما زال على القرص وإما قرص بدأ يتلف."
@@ -792,6 +806,7 @@ const TRIAGE = {
     },
     "website:down": {
       "urgency": "urgent",
+      "guide": "website-is-down",
       "likely": {
         "en": "An expired domain, expired hosting, a DNS change, or a server that is down.",
         "ar": "نطاق انتهى أو استضافة انتهت أو تغيير في إعدادات DNS أو خادم متوقف."
@@ -809,6 +824,7 @@ const TRIAGE = {
     },
     "website:slow": {
       "urgency": "low",
+      "guide": "website-is-slow",
       "likely": {
         "en": "Large images, cheap shared hosting, or too many plugins working on every visit.",
         "ar": "صور كبيرة، أو استضافة مشتركة رخيصة، أو إضافات كثيرة تعمل مع كل زيارة."
@@ -835,6 +851,7 @@ const TRIAGE = {
     },
     "website:warning": {
       "urgency": "urgent",
+      "guide": "is-my-website-secure",
       "likely": {
         "en": "Either an expired security certificate, which is quick to fix, or a site that has been hacked, which is not.",
         "ar": "إما شهادة أمان انتهت وإصلاحها سريع، وإما موقع اخترق وإصلاحه يطول."
@@ -891,6 +908,7 @@ const TRIAGE = {
     },
     "phone:battery": {
       "urgency": "low",
+      "guide": "phone-battery-draining",
       "likely": {
         "en": "A worn battery. Most phones need a new one after two or three years.",
         "ar": "بطارية ضعفت مع الاستعمال، وأكثر الهواتف تحتاج إلى بطارية جديدة بعد سنتين أو ثلاث."
@@ -904,6 +922,7 @@ const TRIAGE = {
     },
     "phone:storage": {
       "urgency": "low",
+      "guide": "phone-storage-full",
       "likely": {
         "en": "Photos and videos, almost always.",
         "ar": "الصور والفيديو في الغالب."

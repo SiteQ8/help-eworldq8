@@ -83,7 +83,7 @@ let url;
       document.documentElement.dir === (l === 'ar' ? 'rtl' : 'ltr'), lang));
 
     const devices = await p.evaluate(() => TRIAGE.devices.map(d => d.key));
-    let paths = 0; const empty = [], noFine = [], fellBack = [];
+    let paths = 0; const empty = [], noFine = [], fellBack = [], astray = [];
     for (const dev of devices) {
       const syms = await p.evaluate(d => TRIAGE.symptoms[d].map(s => s.key), dev);
       for (const sym of syms) {
@@ -97,18 +97,21 @@ let url;
           return { hidden: out.hidden, len: txt.trim().length,
                    right: txt.includes(want),
                    fine: new RegExp(l === 'ar' ? 'وليس تشخيصا' : 'not a diagnosis').test(txt),
+                   guide: TRIAGE.answers[d + ':' + s].guide || '', shown: (out.querySelector('.r-guide a') || { getAttribute() { return ''; } }).getAttribute('href'),
                    cta: !!out.querySelector('a.btn') };
         }, [dev, sym, lang]);
         paths++;
         if (r.hidden || r.len < 40 || !r.cta) empty.push(`${dev}:${sym}`);
         if (!r.right) fellBack.push(`${dev}:${sym}`);
         if (!r.fine) noFine.push(`${dev}:${sym}`);
+        if (r.shown !== (r.guide ? `guides/${r.guide}/` : '')) astray.push(`${dev}:${sym}`);
         await p.evaluate(() => document.getElementById('back').click());
       }
     }
     T(`${lang}: every triage path gives an answer`, empty.length === 0, `${paths} paths, ${empty.length} empty`);
     T(`${lang}: no path falls back to the other language`, fellBack.length === 0,
       fellBack.slice(0, 4).join(', ') || 'all in language');
+    T(`${lang}: an answer that has a guide leads to it`, astray.length === 0, astray.join(', ') || 'all do');
     T(`${lang}: every answer says it is not a diagnosis`, noFine.length === 0,
       noFine.slice(0, 4).join(', ') || 'all do');
   }

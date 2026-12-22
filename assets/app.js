@@ -243,6 +243,12 @@
       a.self.forEach((s) => ul.appendChild(el("li", null, t(s))));
       o.appendChild(ul);
     }
+    const guide = a.guide && guideEntries.find((x) => x.slug === a.guide);
+    if (guide) {
+      const p = el("p", "r-guide", ui("fullGuide") + ": ");
+      const link = el("a", null, t(guide.title)); link.href = "guides/" + guide.slug + "/";
+      p.appendChild(link); o.appendChild(p);
+    }
     o.appendChild(el("p", "r-next", ui(device === "website" ? "sendAddress" : "bringIn")));
     const cta = el("a", "btn");
     cta.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(ui("mailSubject") + ": " + label);
