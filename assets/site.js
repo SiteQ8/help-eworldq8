@@ -1,4 +1,4 @@
-/* help.eworldq8.com :: shared language handling
+/* help.eworldq8.com, the language of every page
    Runs on every page. Two mechanisms: short strings are swapped through
    data-t from UI, and long generated content, the guides, ships both
    languages in the markup as data-lang blocks and this shows the right one.
@@ -23,6 +23,7 @@
     const root = document.documentElement;
     root.lang = lang;
     root.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = root.getAttribute("data-title-" + lang) || document.title;
     document.body.classList.toggle("is-ar", lang === "ar");
 
     /* UI is a top level const, which is not a window property; checking
@@ -59,22 +60,6 @@
   if (btn) btn.addEventListener("click", () => window.HelpLang.set(lang === "ar" ? "en" : "ar"));
   apply();
 
-  /* ---------------- entrance, once, as each part enters ----------------
-     Parts are marked data-rise and start translated 20px down at zero
-     opacity, only when the html element carries .js, so a page with no
-     script shows everything. */
-  const rise = () => {
-    const els = document.querySelectorAll("[data-rise], .hero-pic, .guide-pic");
-    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    els.forEach((e) => io.observe(e));
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", rise); else rise();
-  window.HelpRise = rise;
-
-  /* ---------------- picture credits, in the footer ---------------- */
   /* the header takes the colour of the chapter beneath it, switching as each
      chapter's edge passes under it; only the header moves, never the page */
   const top = document.getElementById("top");
@@ -99,6 +84,7 @@
     place();
   }
 
+  /* ---------------- picture credits, in the footer ---------------- */
   const cred = document.getElementById("credits");
   if (cred) {
     fetch(document.querySelector('link[rel="stylesheet"][href$="styles.css"]').getAttribute("href").replace("styles.css", "credits.json"))
@@ -109,9 +95,12 @@
         const t = (v) => window.HelpLang.t(v);
         /* one line, the source named once: Title by Author (licence); ... */
         const one = (i) => (i.title || i.file) + (i.creator ? " by " + i.creator : "") + (i.license ? " (" + i.license + ")" : "");
+        /* the list is in English on the Arabic page too, so it keeps its own direction */
+        const list = document.createElement("span");
+        list.lang = "en"; list.dir = "ltr"; list.textContent = items.map(one).join("; ") + ".";
         const render = () => {
-          cred.textContent = (typeof UI === "object" && UI.credits ? t(UI.credits) : "Pictures, via Wikimedia Commons") + ": " +
-            items.map(one).join("; ") + ".";
+          cred.textContent = (typeof UI === "object" && UI.credits ? t(UI.credits) : "Pictures from Wikimedia Commons") + ":";
+          cred.appendChild(list);
         };
         render();
         document.addEventListener("lang:applied", render);

@@ -1,4 +1,4 @@
-/* help.eworldq8.com :: home page
+/* help.eworldq8.com, the home page
    Search over the guides, the topics as a poster list, the two question
    triage, the services as sheets and the ask form. Language comes from site.js; this re-renders
    when it changes. */
@@ -114,6 +114,13 @@
      beside the list and dims the other lines. On a touch screen the frame
      is not shown and each line carries its picture inline. */
   let activeTopic = 0;
+  /* one, two and a few are three different forms in Arabic */
+  const guideCount = (n) => {
+    if (L() !== "ar") return n + " " + ui(n === 1 ? "topicGuide" : "topicGuides");
+    if (n === 1) return "دليل واحد";
+    if (n === 2) return "دليلان";
+    return n + (n < 11 ? " أدلة" : " دليلا");
+  };
   function renderTopics(entries) {
     const list = $("#topics"), frame = $("#topic-frame"); if (!list || !frame) return;
     list.textContent = ""; frame.textContent = "";
@@ -121,13 +128,12 @@
     shown.forEach((c, i) => {
       const mine = entries.filter((e) => e.cat === c.key);
       const li = el("li", "topic" + (i === activeTopic ? " active" : ""));
-      li.setAttribute("data-rise", "");
       const a = el("a"); a.href = "guides/#" + c.key;
-      a.setAttribute("aria-label", t(c) + ", " + mine.length + " " + ui(mine.length === 1 ? "topicGuide" : "topicGuides"));
+      a.setAttribute("aria-label", t(c) + (L() === "ar" ? "، " : ", ") + guideCount(mine.length));
       const main = el("span", "topic-main");
       main.appendChild(el("span", "topic-w", t(c.short)));
       a.appendChild(main);
-      a.appendChild(el("span", "topic-n", mine.length + " " + ui(mine.length === 1 ? "topicGuide" : "topicGuides")));
+      a.appendChild(el("span", "topic-n", guideCount(mine.length)));
       const show = () => { activeTopic = i; list.classList.add("has-active");
         list.querySelectorAll(".topic").forEach((n, k) => n.classList.toggle("active", k === i));
         frame.querySelectorAll(".frame-panel").forEach((n, k) => n.classList.toggle("on", k === i)); };
@@ -147,7 +153,7 @@
     if (!list.dataset.bound) { list.dataset.bound = "1"; list.addEventListener("pointerleave", () => { list.classList.remove("has-active"); }); }
   }
   let guideEntries = [];
-  fetch("search.json").then((r) => r.json()).then((d) => { guideEntries = d; renderTopics(d); renderServices(); if (window.HelpRise) window.HelpRise(); }).catch(() => {});
+  fetch("search.json").then((r) => r.json()).then((d) => { guideEntries = d; renderTopics(d); renderServices(); }).catch(() => {});
 
   /* ---------------- contact ---------------- */
   function renderContact() {
@@ -184,12 +190,12 @@
   function composeAsk(f) {
     const what = f.what.value.trim();
     if (what.length < 3) return null;
-    const subject = "Help with: " + f.device.value;
+    const subject = ui("mailSubject") + ": " + f.device.value;
     const body = [
-      (f.name.value.trim() ? "From: " + f.name.value.trim() : ""),
-      "About: " + f.device.value, "",
-      "What is happening:", what, "",
-      "Sent from help.eworldq8.com",
+      (f.name.value.trim() ? ui("mailFrom") + ": " + f.name.value.trim() : ""),
+      ui("mailAbout") + ": " + f.device.value, "",
+      ui("fWhat"), what, "",
+      ui("mailSent"),
     ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
     return "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
@@ -237,9 +243,9 @@
       a.self.forEach((s) => ul.appendChild(el("li", null, t(s))));
       o.appendChild(ul);
     }
-    o.appendChild(el("p", "r-next", ui(a.bring ? "bringIn" : "sendAddress")));
+    o.appendChild(el("p", "r-next", ui(device === "website" ? "sendAddress" : "bringIn")));
     const cta = el("a", "btn");
-    cta.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Help with: " + label);
+    cta.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(ui("mailSubject") + ": " + label);
     cta.textContent = ui("emailAbout");
     o.appendChild(cta);
     o.appendChild(el("p", "r-fine", ui("notDiagnosis")));
@@ -253,7 +259,6 @@
     renderServices(); renderContact(); renderForm(); renderDevices(); reset();
     renderTopics(guideEntries);
     if (qIn.value) runSearch(qIn.value);
-    if (window.HelpRise) window.HelpRise();
   }
   document.addEventListener("lang:applied", renderAll);
   renderAll();

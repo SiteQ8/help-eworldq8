@@ -11,6 +11,7 @@ import pathlib
 import re
 import sys
 from html import escape as esc
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
@@ -38,25 +39,26 @@ PIC = {
 }
 
 UI = {
-    "backToGuides": {"en": "All guides", "ar": "كلّ الأدلّة"},
-    "stopHeading":  {"en": "When to stop and ask", "ar": "متى تتوقّف وتسأل"},
-    "stepsHeading": {"en": "What to do", "ar": "ما ينبغي فعله"},
-    "askAbout":     {"en": "Ask us about this", "ar": "اسألنا عن هذا"},
-    "urgent":       {"en": "Act now", "ar": "تصرّف الآن"},
-    "normal":       {"en": "Worth looking at", "ar": "يستحقّ الفحص"},
-    "guidesTitle":  {"en": "Guides", "ar": "الأدلّة"},
-    "guidesLede":   {"en": "Written to be followed on your own, in the order you should actually do things. Every one ends with when to stop and ask.",
-                     "ar": "كُتبت لتتّبعها بنفسك، بالترتيب الذي ينبغي أن تفعل به الأمور فعلاً، وكلّ دليل ينتهي بمتى تتوقّف وتسأل."},
-    "notDiagnosis": {"en": "These are the usual causes and the safe order to check them, not a diagnosis of your machine. If a step does not match what you are seeing, stop and ask.",
-                     "ar": "هذه هي الأسباب المعتادة والترتيب الآمن لفحصها، وليست تشخيصاً لجهازك، فإن لم تطابق خطوة ما تراه فتوقّف واسأل."},
-    "more":         {"en": "Keep reading", "ar": "تابع القراءة"},
+    "backToGuides": {"en": "All guides", "ar": "كل الأدلة"},
+    "stopHeading":  {"en": "When to stop and ask", "ar": "متى تتوقف وتسأل"},
+    "stepsHeading": {"en": "What to do", "ar": "ماذا تفعل"},
+    "askAbout":     {"en": "Ask us about this", "ar": "اسألنا عن هذه المشكلة"},
+    "mailSubject":  {"en": "Help with", "ar": "طلب مساعدة"},
+    "urgent":       {"en": "Urgent", "ar": "عاجل"},
+    "normal":       {"en": "Needs a look", "ar": "يحتاج إلى فحص"},
+    "guidesTitle":  {"en": "Guides", "ar": "الأدلة"},
+    "guidesLede":   {"en": "Follow the steps in the order they are given. Every guide ends with when to stop and ask.",
+                     "ar": "خطوات تتبعها بترتيبها، وفي آخر كل دليل متى تتوقف وتسأل."},
+    "notDiagnosis": {"en": "These are the usual causes and the safe order to check them, not a diagnosis of your machine. If a step does not match what you see, stop and ask.",
+                     "ar": "هذه هي الأسباب المعتادة وترتيب فحصها الآمن، وليست تشخيصا لجهازك، فإن وجدت خطوة لا تطابق ما تراه فتوقف واسأل."},
+    "more":         {"en": "Other guides", "ar": "أدلة أخرى"},
+    "siteName":     {"en": "eWorld Help", "ar": "مساعدة eWorld"},
 }
 
 
 def related(g, n=3):
     """The guides to read next: the same topic first, then the rest in site
-    order, each with a different picture from the page's own and from each
-    other so the strip reads as three subjects rather than one repeated."""
+    order, each with a picture that is not on the page yet."""
     others = [o for o in GUIDES if o["slug"] != g["slug"]]
     others.sort(key=lambda o: 0 if o["category"] == g["category"] else 1)
     used = {PIC.get(g["slug"], ("hard-disk.jpg",))[0]}
@@ -82,11 +84,11 @@ def shell(title_en, title_ar, body, depth, description_en, rel=""):
     sits, so asset paths stay relative and the site works at any base."""
     up = "../" * depth
     return f"""<!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-title-en="{esc(title_en)} | {UI["siteName"]["en"]}" data-title-ar="{esc(title_ar)} | {UI["siteName"]["ar"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title_en)} :: eWorld Help</title>
+<title>{esc(title_en)} | {UI["siteName"]["en"]}</title>
 <meta name="description" content="{esc(description_en)}">
 <link rel="canonical" href="{BASE}{rel}">
 <meta name="theme-color" content="#f4f6f9">
@@ -109,6 +111,7 @@ def shell(title_en, title_ar, body, depth, description_en, rel=""):
     </a>
     <nav class="top-nav" aria-label="Primary">
       <a class="top-link" href="{up}guides/" data-t="navGuides">Guides</a>
+      <a class="top-link" href="{up}about/" data-t="navAbout">About</a>
       <button class="lang" id="lang" type="button" lang="ar">العربية</button>
       <a class="cta" href="{up}./#contact" data-t="getHelp">Get help</a>
     </nav>
@@ -123,15 +126,15 @@ def shell(title_en, title_ar, body, depth, description_en, rel=""):
   <div class="shell">
     <nav class="mark" aria-label="Footer">
       <a href="{up}guides/" data-t="navGuides">Guides</a>
-      <a href="{up}./#ask" data-t="askH">Two questions.</a>
+      <a href="{up}./#ask" data-t="askH">Answer two questions</a>
       <a href="{up}./#contact" data-t="askFormKicker">Ask us</a>
     </nav>
     <div class="foot-grid">
       <img class="foot-logo" src="{up}assets/img/logo-white.png" alt="eWorld" width="520" height="101" loading="lazy">
-      <p class="foot-note" data-t="footPlace">Online anywhere. In person by arrangement.</p>
+      <p class="foot-note" data-t="footPlace">Online anywhere, and in person by appointment</p>
     </div>
     <p class="foot-credit" id="credits"></p>
-    <p class="foot-copy">&copy; 2026 eWorld</p>
+    <p class="foot-copy">&copy; 2026 eWorld <a href="{up}about/" data-t="navAbout">About</a></p>
   </div>
 </footer>
 
@@ -149,12 +152,11 @@ def title(v):
             f'<span data-lang="ar" hidden>{esc(v["ar"])}</span></h1>')
 
 
-def both(v, cls="", tag="p", rise=False):
+def both(v, cls="", tag="p"):
     """Render a bilingual value as two blocks; site.js shows the right one."""
     c = f' class="{cls}"' if cls else ""
-    r = " data-rise" if rise else ""
-    return (f'<{tag}{c} data-lang="en"{r}>{esc(v["en"])}</{tag}>'
-            f'<{tag}{c} data-lang="ar" hidden{r}>{esc(v["ar"])}</{tag}>')
+    return (f'<{tag}{c} data-lang="en">{esc(v["en"])}</{tag}>'
+            f'<{tag}{c} data-lang="ar" hidden>{esc(v["ar"])}</{tag}>')
 
 
 def guide_page(g):
@@ -163,12 +165,12 @@ def guide_page(g):
     if g["urgency"] != "low":
         flag = (f'<span class="flag flag-{g["urgency"]}" data-lang="en">{esc(UI[g["urgency"]]["en"])}</span>'
                 f'<span class="flag flag-{g["urgency"]}" data-lang="ar" hidden>{esc(UI[g["urgency"]]["ar"])}</span>')
-    steps_en = "".join(f"<li data-rise>{esc(s['en'])}</li>" for s in g["steps"])
-    steps_ar = "".join(f"<li data-rise>{esc(s['ar'])}</li>" for s in g["steps"])
-    subject_en = "Help with: " + g["title"]["en"]
+    steps_en = "".join(f"<li>{esc(s['en'])}</li>" for s in g["steps"])
+    steps_ar = "".join(f"<li>{esc(s['ar'])}</li>" for s in g["steps"])
+    subject = {k: quote(UI["mailSubject"][k] + ": " + g["title"][k]) for k in ("en", "ar")}
     pic, alt = PIC.get(g["slug"], ("hard-disk.jpg", "An opened hard disk drive"))
     tiles = "".join(f"""
-      <li class="ptile" data-rise>
+      <li class="ptile">
         <a href="../{o['slug']}/">
           <span class="ptile-pic"><img src="../../assets/img/{PIC[o['slug']][0]}" alt="{esc(PIC[o['slug']][1])}" width="{DIM[PIC[o['slug']][0]][0]}" height="{DIM[PIC[o['slug']][0]][1]}" loading="lazy" decoding="async"></span>
           <span class="ptile-t" data-lang="en">{esc(o['title']['en'])}<span class="ptile-s">{esc(o['summary']['en'])}</span></span>
@@ -182,37 +184,37 @@ def guide_page(g):
       {title(g["title"])}
       {flag}
     </div>
-    <p class="crumbs" data-rise>
+    <p class="crumbs">
       <a href="../" data-lang="en">{esc(UI["backToGuides"]["en"])}</a>
       <a href="../" data-lang="ar" hidden>{esc(UI["backToGuides"]["ar"])}</a>
       <span data-lang="en">{esc(cat["name"]["en"])}</span>
       <span data-lang="ar" hidden>{esc(cat["name"]["ar"])}</span>
     </p>
-    {both(g["summary"], "guide-lede", rise=True)}
+    {both(g["summary"], "guide-lede")}
 
-    <h2 data-lang="en" data-rise>{esc(UI["stepsHeading"]["en"])}</h2>
-    <h2 data-lang="ar" hidden data-rise>{esc(UI["stepsHeading"]["ar"])}</h2>
+    <h2 data-lang="en">{esc(UI["stepsHeading"]["en"])}</h2>
+    <h2 data-lang="ar" hidden>{esc(UI["stepsHeading"]["ar"])}</h2>
     <ol class="guide-steps" data-lang="en">{steps_en}</ol>
     <ol class="guide-steps" data-lang="ar" hidden>{steps_ar}</ol>
 
-    <aside class="guide-stop" data-rise>
+    <aside class="guide-stop">
       <h2 data-lang="en">{esc(UI["stopHeading"]["en"])}</h2>
       <h2 data-lang="ar" hidden>{esc(UI["stopHeading"]["ar"])}</h2>
-      {both(g["stop"], rise=True)}
-      <a class="btn" href="mailto:mail@eworldq8.com?subject={esc(subject_en)}" data-lang="en">{esc(UI["askAbout"]["en"])}</a>
-      <a class="btn" href="mailto:mail@eworldq8.com?subject={esc(subject_en)}" data-lang="ar" hidden>{esc(UI["askAbout"]["ar"])}</a>
+      {both(g["stop"])}
+      <a class="btn" href="mailto:mail@eworldq8.com?subject={subject["en"]}" data-lang="en">{esc(UI["askAbout"]["en"])}</a>
+      <a class="btn" href="mailto:mail@eworldq8.com?subject={subject["ar"]}" data-lang="ar" hidden>{esc(UI["askAbout"]["ar"])}</a>
     </aside>
 
-    {both(UI["notDiagnosis"], "guide-fine", rise=True)}
+    {both(UI["notDiagnosis"], "guide-fine")}
   </article>
   <figure class="guide-pic">
     <img src="../../assets/img/{pic}" alt="{esc(alt)}" width="{DIM[pic][0]}" height="{DIM[pic][1]}" decoding="async">
   </figure>
   </div>
 
-  <section class="shell more" aria-labelledby="more-h">
-    <h2 id="more-h" data-lang="en" data-rise>{esc(UI["more"]["en"])}</h2>
-    <h2 data-lang="ar" hidden data-rise>{esc(UI["more"]["ar"])}</h2>
+  <section class="shell next-guides" aria-labelledby="more-h">
+    <h2 id="more-h" data-lang="en">{esc(UI["more"]["en"])}</h2>
+    <h2 data-lang="ar" hidden>{esc(UI["more"]["ar"])}</h2>
     <ul class="more-tiles">{tiles}
     </ul>
   </section>
@@ -227,7 +229,7 @@ def guides_index():
         if not items:
             continue
         tiles = "".join(f"""
-        <li class="ptile ptile-row" data-rise>
+        <li class="ptile ptile-row">
           <a href="{g['slug']}/">
             <span class="ptile-pic"><img src="../assets/img/{PIC[g['slug']][0]}" alt="{esc(PIC[g['slug']][1])}" width="{DIM[PIC[g['slug']][0]][0]}" height="{DIM[PIC[g['slug']][0]][1]}" loading="lazy" decoding="async"></span>
             <span class="ptile-t" data-lang="en">{esc(g['title']['en'])}<span class="ptile-s">{esc(g['summary']['en'])}</span></span>
@@ -236,19 +238,19 @@ def guides_index():
         </li>""" for g in items)
         groups.append(f"""
     <section class="gset" id="{c['key']}">
-      {both(c['name'], 'gset-h', 'h2', rise=True)}
+      {both(c['name'], 'gset-h', 'h2')}
       <ul class="gtiles">{tiles}
       </ul>
     </section>""")
     body = f"""
   <section class="shell guides-top">
     {title(UI["guidesTitle"])}
-    {both(UI["guidesLede"], "lede", rise=True)}
+    {both(UI["guidesLede"], "lede")}
   </section>
   <div class="shell gindex">{''.join(groups)}
   </div>
 """
-    return shell("Guides", "الأدلّة", body, 1, UI["guidesLede"]["en"], "guides/")
+    return shell(UI["guidesTitle"]["en"], UI["guidesTitle"]["ar"], body, 1, UI["guidesLede"]["en"], "guides/")
 
 
 def search_index():

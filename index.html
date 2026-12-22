@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-title-en="eWorld Help | Computers, phones and websites" data-title-ar="مساعدة eWorld | للحاسوب والهاتف والموقع الإلكتروني">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eWorld Help :: computer, laptop and website help</title>
-<meta name="description" content="Guides you can follow yourself for laptops, phones, websites, files and Wi-Fi. Search the problem, answer two questions, or ask us in your own words.">
+<title>eWorld Help | Computers, phones and websites</title>
+<meta name="description" content="Guides you can follow yourself for laptops, phones, websites, files and Wi-Fi. Search for the problem, answer two questions, or write to us.">
 <link rel="canonical" href="https://help.eworldq8.com/">
 <meta name="theme-color" content="#057fcd">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://help.eworldq8.com/">
 <meta property="og:title" content="eWorld Help">
-<meta property="og:description" content="Guides you can follow yourself, a two question triage, and a way to ask in your own words.">
-<meta property="og:image" content="https://help.eworldq8.com/assets/img/hard-disk.jpg">
+<meta property="og:description" content="Guides you can follow yourself for computers, phones, websites and files, in English and Arabic.">
+<meta property="og:image" content="https://help.eworldq8.com/assets/img/share.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="about/guide.css">
 </head>
 
 <body>
@@ -32,6 +33,8 @@
     </a>
     <nav class="top-nav" aria-label="Primary">
       <a class="top-link" href="guides/" data-t="navGuides">Guides</a>
+      <a class="top-link" href="about/" data-t="navAbout">About</a>
+      <button type="button" class="top-link sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
       <button class="lang" id="lang" type="button" lang="ar">العربية</button>
       <a class="cta" href="#contact" data-t="getHelp">Get help</a>
     </nav>
@@ -40,7 +43,7 @@
 
 <main id="main">
 
-  <!-- 1. blue: the statement in two inks, the search as the first act -->
+  <!-- the question and the search -->
   <section class="ch hero" data-field="blue" aria-labelledby="h1">
     <div class="shell hero-in">
       <h1 id="h1" class="statement"><span class="s1" data-t="heroA">Something</span> <span class="s2" data-t="heroB">broken?</span></h1>
@@ -52,19 +55,19 @@
             <button class="search-go" type="submit" aria-label="Search"><i></i></button>
           </div>
           <ol class="hits" id="hits" hidden></ol>
-          <p class="fine" id="search-hint" data-t="heroFine">Free to ask. No charge until you agree to the work.</p>
+          <p class="fine" id="search-hint" data-t="heroFine">Asking is free, and no work starts before you agree to its cost.</p>
         </div>
       </form>
-      <p class="hero-sent" data-t="heroP">Laptops, desktops, phones and websites. Tell us what is happening in your own words and we will tell you what it usually is, what you can try yourself, and when it needs a proper look.</p>
+      <p class="hero-sent" data-t="heroP">Laptops, desktops, phones and websites. Describe what is happening and we will tell you what it usually is, what you can try yourself and when it needs a proper look.</p>
     </div>
   </section>
 
-  <!-- 2. paper: the six topics as a poster list, one per line -->
+  <!-- the six topics -->
   <section class="ch topics" data-field="paper" id="guides" aria-labelledby="topics-h">
     <div class="shell topics-in">
       <div class="topics-head">
-        <h2 id="topics-h" data-t="browseH" data-rise>Guides you can follow yourself.</h2>
-        <p class="topics-lede" data-t="guidesLede" data-rise>Written to be followed on your own, in the order you should actually do things. Every one ends with when to stop and ask.</p>
+        <h2 id="topics-h" data-t="browseH">Guides you can follow yourself</h2>
+        <p class="topics-lede" data-t="guidesLede">Follow the steps in the order they are given. Every guide ends with when to stop and ask.</p>
       </div>
       <ol class="poster" id="topics"></ol>
       <div class="frame" id="topic-frame" aria-hidden="true"></div>
@@ -72,21 +75,21 @@
     </div>
   </section>
 
-  <!-- 3. deep blue: the two questions, answered in place -->
+  <!-- the two questions, answered in place -->
   <section class="ch ask" data-field="navy" id="ask" aria-labelledby="ask-h">
     <div class="shell ask-in">
       <div class="ask-head">
-        <h2 id="ask-h" data-t="askH" data-rise>Two questions.</h2>
-        <p class="ask-lede" data-t="askAside" data-rise>For when you cannot name the problem. Pick the device, pick what it is doing, and read what it usually turns out to be and what to try first.</p>
+        <h2 id="ask-h" data-t="askH">Answer two questions</h2>
+        <p class="ask-lede" data-t="askAside">For when you do not know what is wrong. Choose the device, then what it is doing, and read the usual cause and what to try first.</p>
       </div>
       <div class="ask-body">
         <p class="ask-step" id="ask-step" aria-live="polite"></p>
         <div class="q" id="q1">
-          <p class="q-label" data-t="q1">What are we looking at?</p>
+          <p class="q-label" data-t="q1">Where is the problem?</p>
           <div class="opts" id="devices"></div>
         </div>
         <div class="q" id="q2" hidden>
-          <p class="q-label" data-t="q2">What is it doing?</p>
+          <p class="q-label" data-t="q2">What is happening?</p>
           <div class="opts" id="symptoms"></div>
           <button class="back" id="back" type="button" data-t="back">Back</button>
         </div>
@@ -95,53 +98,53 @@
     </div>
   </section>
 
-  <!-- 4. white: how it works, three tiles that grow -->
+  <!-- how it works -->
   <section class="ch how" data-field="white" id="how" aria-labelledby="how-h">
     <div class="shell">
       <div class="stages">
-        <h2 id="how-h" class="how-h" data-t="howH" data-rise>No surprises.</h2>
-        <figure class="stage stage-1" data-rise>
+        <h2 id="how-h" class="how-h" data-t="howH">How it works</h2>
+        <figure class="stage stage-1">
           <div class="stage-tile"><img src="assets/img/keyboard.jpg" alt="A laptop keyboard, seen very close" width="1000" height="1000" loading="lazy" decoding="async"></div>
-          <figcaption><h3 data-t="stage1">You tell us</h3><p data-t="step1">Tell us what is happening. Email, or use the two questions above. Photos of any error message help more than you would think.</p></figcaption>
+          <figcaption><h3 data-t="stage1">You tell us what is happening</h3><p data-t="step1">Write to us, or use the two questions above. A photo of the error message helps a lot.</p></figcaption>
         </figure>
-        <figure class="stage stage-2" data-rise>
+        <figure class="stage stage-2">
           <div class="stage-tile"><img src="assets/img/hard-disk.jpg" alt="An opened hard disk drive showing the platter and the read arm" width="1024" height="1280" loading="lazy" decoding="async"></div>
-          <figcaption><h3 data-t="stage2">We say what it is and what it costs</h3><p data-t="step2">We tell you what it is and what it costs. Before any work starts, not after. If it is not worth repairing we will say so.</p></figcaption>
+          <figcaption><h3 data-t="stage2">We say what it is and what it costs</h3><p data-t="step2">You know both before any work starts. If it is not worth repairing, we say so.</p></figcaption>
         </figure>
-        <figure class="stage stage-3" data-rise>
+        <figure class="stage stage-3">
           <div class="stage-tile"><img src="assets/img/network-cables.jpg" alt="Network cables plugged into the back of a router" width="1000" height="1000" loading="lazy" decoding="async"></div>
-          <figcaption><h3 data-t="stage3">You decide</h3><p data-t="step3">You decide. If you say no, you pay nothing. If you say yes, the price does not move unless we find something new and ask you first.</p></figcaption>
+          <figcaption><h3 data-t="stage3">You decide</h3><p data-t="step3">If you say no, you pay nothing. If you say yes, the price stays as agreed unless something new turns up and you approve it.</p></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 5. the six services as sheets that stack -->
+  <!-- the six services -->
   <section class="ch svc" data-field="paper2" id="services" aria-labelledby="svc-h">
     <div class="shell svc-head">
-      <h2 id="svc-h" data-t="svcH" data-rise>Six things, done properly.</h2>
+      <h2 id="svc-h" data-t="svcH">What we do</h2>
     </div>
     <ul class="sheets" id="svcs"></ul>
   </section>
 
-  <!-- 6. blue: when to stop and ask -->
+  <!-- the form and the address -->
   <section class="ch stop" data-field="blue-d" id="contact" aria-labelledby="stop-h">
     <div class="shell stop-in">
       <div class="stop-head">
-        <h2 id="stop-h" data-t="askFormH" data-rise>Still stuck? Tell us in your own words.</h2>
-        <p data-t="askFormP" data-rise>This opens an email to us with what you write below already filled in. Nothing is sent until you press send in your mail app.</p>
+        <h2 id="stop-h" data-t="askFormH">Still not fixed? Write to us</h2>
+        <p data-t="askFormP">The button opens an email in your mail app with what you write here. Nothing reaches us until you send it.</p>
       </div>
       <form class="askform" id="askform" novalidate>
         <label><span data-t="fName">Your name</span><input type="text" name="name" autocomplete="name"></label>
         <label><span data-t="fDevice">What is it about?</span><select name="device" id="f-device"></select></label>
         <label class="f-what"><span data-t="fWhat">What is happening?</span><textarea name="what" rows="4" required data-ph="fWhatPh"></textarea></label>
-        <p class="form-err" id="form-err" hidden data-t="fNeed">Say what is happening first, even one line.</p>
+        <p class="form-err" id="form-err" hidden data-t="fNeed">Write what is happening first, even one line.</p>
         <button class="btn" type="submit" data-t="fSend">Open the email</button>
       </form>
       <div class="contact" id="contact-list"><a class="contact-item contact-mail" href="mailto:mail@eworldq8.com"><b dir="ltr">mail@<wbr>eworldq8.com</b></a></div>
       <div class="stop-foot">
         <p class="stop-note" id="contact-note"></p>
-        <p class="stop-place" data-t="footPlace">Online anywhere. In person by arrangement.</p>
+        <p class="stop-place" data-t="footPlace">Online anywhere, and in person by appointment</p>
       </div>
     </div>
   </section>
@@ -152,20 +155,52 @@
   <div class="shell">
     <nav class="mark" aria-label="Footer">
       <a href="guides/" data-t="navGuides">Guides</a>
-      <a href="#ask" data-t="askH">Two questions.</a>
+      <a href="#ask" data-t="askH">Answer two questions</a>
       <a href="#contact" data-t="askFormKicker">Ask us</a>
     </nav>
     <div class="foot-grid">
       <img class="foot-logo" src="assets/img/logo-white.png" alt="eWorld" width="520" height="101" loading="lazy">
-      <p class="foot-note" data-t="footPlace">Online anywhere. In person by arrangement.</p>
+      <p class="foot-note" data-t="footPlace">Online anywhere, and in person by appointment</p>
     </div>
     <p class="foot-credit" id="credits"></p>
-    <p class="foot-copy">&copy; 2026 eWorld</p>
+    <p class="foot-copy">&copy; 2026 eWorld <a href="about/" data-t="navAbout">About</a></p>
   </div>
 </footer>
 
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الموقع من عمل علي العنزي في eWorld ولا يمثل شركات الأجهزة والبرامج المذكورة فيه، والأدلة تذكر الأسباب المعتادة ولا تشخص جهازك، فاحفظ نسخة من ملفاتك المهمة قبل أن تجرب أي خطوة، وتوقف إن رأيت غير ما يصفه الدليل.</span><span data-l="en" lang="en" dir="ltr">This site is the work of Ali AlEnezi at eWorld and does not represent the makers of the devices and programs it names. The guides give the usual causes and do not diagnose your machine. Save a copy of your important files before you try a step, and stop if you see something the guide does not describe.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#search" hidden><h2><span data-l="ar" lang="ar" dir="rtl">اكتب المشكلة</span><span data-l="en" lang="en" dir="ltr">Type the problem</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتبها بالعربية أو الإنجليزية، فتظهر تحتها الأدلة التي تخصها.</span><span data-l="en" lang="en" dir="ltr">In English or Arabic. The guides that match appear under the box.</span></p></div>
+      <div class="sq-step" data-at="#topics" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المواضيع</span><span data-l="en" lang="en" dir="ltr">The topics</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر موضوعا لترى أدلته، والرقم أمامه عددها.</span><span data-l="en" lang="en" dir="ltr">Choose a topic to see its guides. The number is how many there are.</span></p></div>
+      <div class="sq-step" data-at="#q1" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سؤالان</span><span data-l="en" lang="en" dir="ltr">Two questions</span></h2><p><span data-l="ar" lang="ar" dir="rtl">إن لم تعرف سبب المشكلة فاختر الجهاز ثم ما يحدث له، وتقرأ السبب المعتاد وأول ما تجربه.</span><span data-l="en" lang="en" dir="ltr">If you do not know what is wrong, choose the device and then what it is doing, and read the usual cause and what to try first.</span></p></div>
+      <div class="sq-step" data-at=".stages" hidden><h2><span data-l="ar" lang="ar" dir="rtl">كيف نعمل</span><span data-l="en" lang="en" dir="ltr">How it works</span></h2><p><span data-l="ar" lang="ar" dir="rtl">تخبرنا بما يحدث، فتعرف العطل وتكلفة إصلاحه قبل أن يبدأ أي عمل، ثم تقرر.</span><span data-l="en" lang="en" dir="ltr">You tell us what is happening, hear what it is and what it costs, and then decide.</span></p></div>
+      <div class="sq-step" data-at=".cta" hidden><h2><span data-l="ar" lang="ar" dir="rtl">طلب المساعدة</span><span data-l="en" lang="en" dir="ltr">Get help</span></h2><p><span data-l="ar" lang="ar" dir="rtl">إن لم تحل المشكلة فاكتب لنا من هنا، وتفتح الرسالة في تطبيق بريدك ولا يصلنا شيء حتى ترسلها.</span><span data-l="en" lang="en" dir="ltr">If the problem is still there, write to us from here. The message opens in your own mail app and nothing reaches us until you send it.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="help-eworldq8-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

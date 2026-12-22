@@ -1,4 +1,4 @@
-/* help.eworldq8.com interface tests. Requires playwright.
+/* help.eworldq8.com, checks in a real browser. Needs playwright.
    Run:  node tools/test-interface.js                                      */
 const { chromium } = require('playwright');
 const path = require('path');
@@ -28,6 +28,10 @@ let url;
   const errs = [], R = [];
   const T = (n, ok, d = '') => R.push(`${ok ? 'pass' : 'FAIL'}  ${n}${d ? ' :: ' + d : ''}`);
 
+  /* the notice of a first visit covers the page, so these visitors have seen it */
+  const visit = b.newPage.bind(b);
+  b.newPage = async (o) => { const g = await visit(o); await g.addInitScript(() => { try { localStorage.setItem('help-eworldq8-notice', '1'); } catch (e) {} }); return g; };
+
   const p = await b.newPage({ viewport: { width: 1180, height: 900 } });
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -51,8 +55,8 @@ let url;
   }));
   T('the step counter reads step 1 of 2', await p.evaluate(() =>
     /1 .* 2/.test(document.getElementById('ask-step').textContent)));
-  T('every service says remote or hands on', await p.evaluate(() =>
-    [...document.querySelectorAll('.sheets .sheet')].every(s => /remote|hands on|عن بُعد|حضوري/i.test(s.textContent))));
+  T('every service says remote or in person', await p.evaluate(() =>
+    [...document.querySelectorAll('.sheets .sheet')].every(s => /remote|in person|عن بعد|حضوريا/i.test(s.textContent))));
   /* the sheet pictures are lazy loaded below the fold, so they are scrolled
      into view and awaited; naturalWidth before that is 0 on a good image */
   T('every service sheet carries a real picture and names its guides', await p.evaluate(async () => {
@@ -92,7 +96,7 @@ let url;
                                   : TRIAGE.answers[d + ':' + s].likely.en;
           return { hidden: out.hidden, len: txt.trim().length,
                    right: txt.includes(want),
-                   fine: new RegExp(l === 'ar' ? 'وليس تشخيصاً' : 'not a diagnosis').test(txt),
+                   fine: new RegExp(l === 'ar' ? 'وليس تشخيصا' : 'not a diagnosis').test(txt),
                    cta: !!out.querySelector('a.btn') };
         }, [dev, sym, lang]);
         paths++;
@@ -122,7 +126,7 @@ let url;
     T(`${lang}: a liquid spill is flagged and says turn it off`,
       spill.flag.length > 0 && new RegExp(lang === 'ar' ? 'أطفئه الآن' : 'Turn it off now').test(spill.text));
     T(`${lang}: a liquid spill warns against rice`,
-      new RegExp(lang === 'ar' ? 'الأرزّ' : 'rice').test(spill.text));
+      new RegExp(lang === 'ar' ? 'الأرز' : 'rice').test(spill.text));
     await p.evaluate(() => document.getElementById('back').click());
   }
 
@@ -225,7 +229,7 @@ let url;
     !contact.items.some(h => h.startsWith('tel:')),
     contact.items.join(', '));
   T('the note matches how many ways there are to make contact',
-    contact.items.length > 1 ? !/on its way/.test(contact.note) : /on its way/.test(contact.note));
+    contact.items.length > 1 ? !/for now/i.test(contact.note) : /for now/i.test(contact.note));
 
   /* ---------- contrast ---------- */
   const contrast = await p.evaluate(() => {
@@ -305,12 +309,12 @@ let url;
     if (slug === slugs[0]) {
       /* the keep reading strip: three other guides, four different pictures on the page */
       const more = await gp.evaluate(async () => {
-        const tiles = [...document.querySelectorAll('.more .ptile')];
+        const tiles = [...document.querySelectorAll('.next-guides .ptile')];
         for (const t of tiles) t.scrollIntoView();
-        await Promise.all([...document.querySelectorAll('.more img')].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
+        await Promise.all([...document.querySelectorAll('.next-guides img')].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
         const hrefs = tiles.map(t => t.querySelector('a').getAttribute('href'));
         const pics = new Set([...document.querySelectorAll('main img')].filter(i => i.naturalWidth > 0).map(i => i.currentSrc.split('/').pop()));
-        const arTitles = [...document.querySelectorAll('.more .ptile-t[data-lang="ar"]')].filter(e => e.getBoundingClientRect().height > 0).length;
+        const arTitles = [...document.querySelectorAll('.next-guides .ptile-t[data-lang="ar"]')].filter(e => e.getBoundingClientRect().height > 0).length;
         return { n: tiles.length, self: hrefs.filter(h => h === '../' + location.pathname.split('/').filter(Boolean).pop() + '/').length,
                  distinct: new Set(hrefs).size, pics: pics.size, arTitles };
       });

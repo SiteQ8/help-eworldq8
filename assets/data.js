@@ -1,9 +1,7 @@
-/* help.eworldq8.com :: content
-   Every string carries both languages. Plain words on purpose: somebody
-   whose laptop died this morning is not in the mood for jargon, and the
-   Arabic is written as Arabic rather than translated word for word, with
-   clauses joined by connectors instead of chopped into short sentences.
-   Nothing here assumes a country or a shop down the road. */
+/* help.eworldq8.com, the words of the home page
+   Every string is in both languages. Plain words, because the reader has a
+   machine that stopped working this morning. Nothing here assumes a country
+   or a shop down the road. */
 
 const UI = {
   "brandHelp": {
@@ -14,61 +12,197 @@ const UI = {
     "en": "Get help",
     "ar": "اطلب المساعدة"
   },
-  "heroH": {
-    "en": "Something broken?",
-    "ar": "في جهازك خلل؟"
+  "navGuides": {
+    "en": "Guides",
+    "ar": "الأدلة"
+  },
+  "heroA": {
+    "en": "Something",
+    "ar": "في جهازك"
+  },
+  "heroB": {
+    "en": "broken?",
+    "ar": "خلل؟"
   },
   "heroP": {
-    "en": "Laptops, desktops, phones and websites. Tell us what is happening in your own words and we will tell you what it usually is, what you can try yourself, and when it needs a proper look.",
-    "ar": "حواسيب محمولة ومكتبية وهواتف ومواقع إلكترونية، أخبرنا بما يحدث بكلماتك أنت فنخبرك بما يكون عليه الأمر عادةً وبما يمكنك تجربته بنفسك ومتى يحتاج إلى فحص كما ينبغي."
-  },
-  "heroBtn": {
-    "en": "Tell us what is wrong",
-    "ar": "أخبرنا بما حدث"
+    "en": "Laptops, desktops, phones and websites. Describe what is happening and we will tell you what it usually is, what you can try yourself and when it needs a proper look.",
+    "ar": "للحاسوب والهاتف والموقع الإلكتروني، اكتب لنا ما يحدث فنخبرك بسببه المعتاد وبما تجربه بنفسك ومتى يحتاج إلى فحص."
   },
   "heroFine": {
-    "en": "Free to ask. No charge until you agree to the work.",
-    "ar": "السؤال مجاني، ولا رسوم حتى توافق على العمل."
+    "en": "Asking is free, and no work starts before you agree to its cost.",
+    "ar": "السؤال مجاني، ولا يبدأ أي عمل قبل أن توافق على تكلفته."
+  },
+  "searchLabel": {
+    "en": "What is the problem?",
+    "ar": "ما المشكلة؟"
+  },
+  "searchPh": {
+    "en": "Wi-Fi keeps dropping",
+    "ar": "الواي فاي ينقطع"
+  },
+  "searchNone": {
+    "en": "Nothing matched that. Try fewer words, or use the two questions below.",
+    "ar": "لم نجد شيئا بهذه الكلمات، فجرب كلمات أقل أو استخدم السؤالين في الأسفل."
+  },
+  "browseH": {
+    "en": "Guides you can follow yourself",
+    "ar": "أدلة تتبعها بنفسك"
+  },
+  "guidesLede": {
+    "en": "Follow the steps in the order they are given. Every guide ends with when to stop and ask.",
+    "ar": "خطوات تتبعها بترتيبها، وفي آخر كل دليل متى تتوقف وتسأل."
+  },
+  "allGuides": {
+    "en": "See all guides",
+    "ar": "كل الأدلة"
+  },
+  "topicGuides": {
+    "en": "guides",
+    "ar": "أدلة"
+  },
+  "topicGuide": {
+    "en": "guide",
+    "ar": "دليل"
   },
   "askH": {
-    "en": "Two questions.",
-    "ar": "سؤالان."
+    "en": "Answer two questions",
+    "ar": "أجب عن سؤالين"
+  },
+  "askAside": {
+    "en": "For when you do not know what is wrong. Choose the device, then what it is doing, and read the usual cause and what to try first.",
+    "ar": "إن لم تعرف سبب المشكلة فاختر الجهاز ثم ما يحدث له، وستقرأ السبب المعتاد وأول ما تجربه."
   },
   "q1": {
-    "en": "What are we looking at?",
-    "ar": "ما الجهاز الذي نتحدّث عنه؟"
+    "en": "Where is the problem?",
+    "ar": "أين المشكلة؟"
   },
   "q2": {
-    "en": "What is it doing?",
-    "ar": "وما الذي يحدث له؟"
+    "en": "What is happening?",
+    "ar": "ماذا يحدث؟"
   },
   "back": {
     "en": "Back",
     "ar": "رجوع"
   },
-  "svcH": {
-    "en": "Six things, done properly.",
-    "ar": "ستّة أعمال نتقنها."
+  "stepOf": {
+    "en": "Step",
+    "ar": "الخطوة"
+  },
+  "of": {
+    "en": "of",
+    "ar": "من"
+  },
+  "tryFirst": {
+    "en": "Try this first",
+    "ar": "جرب هذا أولا"
+  },
+  "actNow": {
+    "en": "Urgent",
+    "ar": "عاجل"
+  },
+  "worthLooking": {
+    "en": "Needs a look",
+    "ar": "يحتاج إلى فحص"
+  },
+  "bringIn": {
+    "en": "If that does not fix it, write to us and we will arrange a proper look.",
+    "ar": "إن لم تحل المشكلة فاكتب لنا لنرتب فحص الجهاز."
+  },
+  "sendAddress": {
+    "en": "Send us the address of the site. We will check it and tell you what we find.",
+    "ar": "أرسل لنا عنوان الموقع لنفحصه ونخبرك بما وجدنا."
+  },
+  "emailAbout": {
+    "en": "Email us about this",
+    "ar": "راسلنا عن هذه المشكلة"
+  },
+  "notDiagnosis": {
+    "en": "This is the usual cause, not a diagnosis. Two machines can show the same fault for different reasons.",
+    "ar": "هذا هو السبب المعتاد وليس تشخيصا لجهازك، فقد يظهر العطل نفسه على جهازين لسببين مختلفين."
+  },
+  "noShortcut": {
+    "en": "There is no ready answer for that one. Write to us and describe what is happening.",
+    "ar": "لا يوجد جواب جاهز لهذه الحالة، فاكتب لنا ما يحدث."
   },
   "howH": {
-    "en": "No surprises.",
-    "ar": "بلا مفاجآت."
+    "en": "How it works",
+    "ar": "كيف نعمل"
+  },
+  "stage1": {
+    "en": "You tell us what is happening",
+    "ar": "تخبرنا بما يحدث"
   },
   "step1": {
-    "en": "Tell us what is happening. Email, or use the two questions above. Photos of any error message help more than you would think.",
-    "ar": "أخبرنا بما يحدث، بالبريد أو عبر السؤالين أعلاه، وصور رسائل الخطأ تفيد أكثر ممّا تتصوّر."
+    "en": "Write to us, or use the two questions above. A photo of the error message helps a lot.",
+    "ar": "راسلنا أو استخدم السؤالين في الأعلى، وصورة رسالة الخطأ تفيد كثيرا."
+  },
+  "stage2": {
+    "en": "We say what it is and what it costs",
+    "ar": "نخبرك بالعطل وتكلفته"
   },
   "step2": {
-    "en": "We tell you what it is and what it costs. Before any work starts, not after. If it is not worth repairing we will say so.",
-    "ar": "نخبرك بالعطل وبالتكلفة قبل بدء أيّ عمل لا بعده، وإن كان الإصلاح لا يستحقّ قلنا لك ذلك."
+    "en": "You know both before any work starts. If it is not worth repairing, we say so.",
+    "ar": "تعرف الأمرين قبل أن يبدأ أي عمل، وإن كان لا يستحق الإصلاح قلنا لك ذلك."
+  },
+  "stage3": {
+    "en": "You decide",
+    "ar": "القرار لك"
   },
   "step3": {
-    "en": "You decide. If you say no, you pay nothing. If you say yes, the price does not move unless we find something new and ask you first.",
-    "ar": "ثمّ تقرّر أنت، فإن رفضت لم تدفع شيئاً، وإن وافقت لم يتغيّر السعر إلا أن نجد أمراً جديداً ونستأذنك فيه أولاً."
+    "en": "If you say no, you pay nothing. If you say yes, the price stays as agreed unless something new turns up and you approve it.",
+    "ar": "إن رفضت فلا تدفع شيئا، وإن وافقت بقي السعر كما هو، إلا أن يظهر شيء جديد فنستأذنك فيه أولا."
   },
-  "contactH": {
-    "en": "Tell us what is happening.",
-    "ar": "أخبرنا بما يحدث."
+  "svcH": {
+    "en": "What we do",
+    "ar": "ما نقدمه"
+  },
+  "remoteTag": {
+    "en": "Remote",
+    "ar": "عن بعد"
+  },
+  "handsTag": {
+    "en": "In person",
+    "ar": "حضوريا"
+  },
+  "askFormKicker": {
+    "en": "Ask us",
+    "ar": "اسألنا"
+  },
+  "askFormH": {
+    "en": "Still not fixed? Write to us",
+    "ar": "لم تحل المشكلة؟ اكتب لنا"
+  },
+  "askFormP": {
+    "en": "The button opens an email in your mail app with what you write here. Nothing reaches us until you send it.",
+    "ar": "يفتح الزر رسالة في تطبيق بريدك وفيها ما كتبته هنا، ولا يصلنا شيء حتى ترسلها."
+  },
+  "fName": {
+    "en": "Your name",
+    "ar": "اسمك"
+  },
+  "fDevice": {
+    "en": "What is it about?",
+    "ar": "عن ماذا تسأل؟"
+  },
+  "fDeviceOpt": {
+    "en": "Laptop|Desktop|Phone or tablet|A website|Something else",
+    "ar": "حاسوب محمول|حاسوب مكتبي|هاتف أو جهاز لوحي|موقع إلكتروني|شيء آخر"
+  },
+  "fWhat": {
+    "en": "What is happening?",
+    "ar": "ماذا يحدث؟"
+  },
+  "fWhatPh": {
+    "en": "When it started, what you see on the screen and what you have already tried",
+    "ar": "متى بدأت المشكلة، وماذا ترى على الشاشة، وماذا جربت حتى الآن"
+  },
+  "fSend": {
+    "en": "Open the email",
+    "ar": "افتح الرسالة"
+  },
+  "fNeed": {
+    "en": "Write what is happening first, even one line.",
+    "ar": "اكتب ما يحدث أولا ولو في سطر واحد."
   },
   "email": {
     "en": "Email",
@@ -83,200 +217,40 @@ const UI = {
     "ar": "واتساب"
   },
   "noteOne": {
-    "en": "Email is the way to reach us at the moment. A phone number is on its way.",
-    "ar": "البريد هو وسيلة التواصل حالياً، ورقم الهاتف في الطريق."
+    "en": "For now, email is the way to reach us.",
+    "ar": "التواصل معنا حاليا بالبريد الإلكتروني."
   },
   "noteMany": {
-    "en": "Whichever is easiest. Email gets you a written answer you can keep.",
-    "ar": "أيّها أيسر لك، والبريد يمنحك جواباً مكتوباً تحتفظ به."
-  },
-  "tryFirst": {
-    "en": "Try this first",
-    "ar": "جرّب هذا أولاً"
-  },
-  "actNow": {
-    "en": "Act now",
-    "ar": "تصرّف الآن"
-  },
-  "worthLooking": {
-    "en": "Worth looking at",
-    "ar": "يستحقّ الفحص"
-  },
-  "bringIn": {
-    "en": "If that does not sort it, get in touch and we will arrange to look at it properly.",
-    "ar": "فإن لم يحلّ ذلك المشكلة فتواصل معنا لنرتّب فحصه كما ينبغي."
-  },
-  "sendAddress": {
-    "en": "Send us the address and we will check it and tell you what we find.",
-    "ar": "أرسل لنا العنوان فنفحصه ونخبرك بما نجد."
-  },
-  "emailAbout": {
-    "en": "Email us about this",
-    "ar": "راسلنا بشأن هذا"
-  },
-  "notDiagnosis": {
-    "en": "This is what the problem usually turns out to be, not a diagnosis. Two machines can show the same symptom for completely different reasons.",
-    "ar": "هذا ما يكون عليه العطل عادةً وليس تشخيصاً، فقد يظهر العرض نفسه على جهازين لسببين مختلفين تماماً."
-  },
-  "noShortcut": {
-    "en": "We do not have a shortcut for that one. Send us a message and describe it in your own words.",
-    "ar": "ليس لدينا اختصار لهذه الحالة، فراسلنا وصفها بكلماتك أنت."
+    "en": "Use whichever is easiest. An email gets you a written answer you can keep.",
+    "ar": "تواصل بما هو أيسر لك، والبريد يعطيك جوابا مكتوبا ترجع إليه."
   },
   "footPlace": {
-    "en": "Online anywhere. In person by arrangement.",
-    "ar": "عبر الإنترنت في أيّ مكان، وحضورياً بالترتيب."
+    "en": "Online anywhere, and in person by appointment",
+    "ar": "عن بعد أينما كنت، وحضوريا بموعد"
   },
-  "langBtn": {
-    "en": "العربية",
-    "ar": "English"
+  "mailSubject": {
+    "en": "Help with",
+    "ar": "طلب مساعدة"
   },
-  "reachH": {
-    "en": "Wherever you are.",
-    "ar": "أينما كنت."
+  "mailFrom": {
+    "en": "Name",
+    "ar": "الاسم"
   },
-  "reachRemote": {
-    "en": "Websites, setup, slow machines and most problems can be sorted remotely, so it does not matter where you are.",
-    "ar": "المواقع والإعداد والأجهزة البطيئة وأغلب المشاكل تُحلّ عن بُعد، فلا يهمّ أين تكون."
+  "mailAbout": {
+    "en": "About",
+    "ar": "الموضوع"
   },
-  "reachLocal": {
-    "en": "Hardware that needs hands on it, a dead board or a cracked screen, we arrange in person or through a courier.",
-    "ar": "أمّا العتاد الذي يحتاج إلى يد تلمسه، كلوحة معطّلة أو شاشة مكسورة، فنرتّبه حضورياً أو عبر شركة توصيل."
-  },
-  "stepOf": {
-    "en": "Step",
-    "ar": "الخطوة"
-  },
-  "remoteTag": {
-    "en": "Remote",
-    "ar": "عن بُعد"
-  },
-  "handsTag": {
-    "en": "Hands on",
-    "ar": "حضوري"
-  },
-  "of": {
-    "en": "of",
-    "ar": "من"
-  },
-  "navGuides": {
-    "en": "Guides",
-    "ar": "الأدلّة"
-  },
-  "searchLabel": {
-    "en": "What is the problem?",
-    "ar": "ما المشكلة؟"
-  },
-  "searchPh": {
-    "en": "e.g. \"laptop will not turn on\"",
-    "ar": "مثلاً \"لابتوب لا يعمل\""
-  },
-  "searchNone": {
-    "en": "Nothing matched that. Try fewer words, or use the two questions below.",
-    "ar": "لا شيء يطابق ذلك، فجرّب كلمات أقلّ أو استعمل السؤالين أدناه."
-  },
-  "browseH": {
-    "en": "Guides you can follow yourself.",
-    "ar": "أدلّة يمكنك اتّباعها بنفسك."
-  },
-  "allGuides": {
-    "en": "See all guides",
-    "ar": "كلّ الأدلّة"
-  },
-  "guideCount": {
-    "en": "guides",
-    "ar": "أدلّة"
-  },
-  "askFormKicker": {
-    "en": "Ask us",
-    "ar": "اسألنا"
-  },
-  "askFormH": {
-    "en": "Still stuck? Tell us in your own words.",
-    "ar": "ما زلت عالقاً؟ أخبرنا بكلماتك أنت."
-  },
-  "askFormP": {
-    "en": "This opens an email to us with what you write below already filled in. Nothing is sent until you press send in your mail app.",
-    "ar": "يفتح هذا رسالة بريد إلينا وقد مُلئت بما تكتبه أدناه، ولا يُرسل شيء حتى تضغط إرسال في تطبيق بريدك."
-  },
-  "fName": {
-    "en": "Your name",
-    "ar": "اسمك"
-  },
-  "fDevice": {
-    "en": "What is it about?",
-    "ar": "ما موضوع الطلب؟"
-  },
-  "fDeviceOpt": {
-    "en": "Laptop|Desktop|Phone or tablet|A website|Something else",
-    "ar": "حاسوب محمول|حاسوب مكتبي|هاتف أو جهاز لوحي|موقع إلكتروني|شيء آخر"
-  },
-  "fWhat": {
-    "en": "What is happening?",
-    "ar": "ما الذي يحدث؟"
-  },
-  "fWhatPh": {
-    "en": "When it started, what you see on the screen, anything you already tried.",
-    "ar": "متى بدأ، وما تراه على الشاشة، وأيّ شيء جرّبته بالفعل."
-  },
-  "fSend": {
-    "en": "Open the email",
-    "ar": "افتح الرسالة"
-  },
-  "fNeed": {
-    "en": "Say what is happening first, even one line.",
-    "ar": "اكتب ما يحدث أولاً ولو سطراً واحداً."
-  },
-  "line1": {
-    "en": "First, you tell us what is happening.",
-    "ar": "أولاً تخبرنا بما يحدث."
-  },
-  "line2": {
-    "en": "Then we say what it is and what it costs.",
-    "ar": "ثم نخبرك بالعطل وبالتكلفة."
-  },
-  "line3": {
-    "en": "Then you decide.",
-    "ar": "ثم تقرّر أنت."
+  "mailSent": {
+    "en": "Sent from help.eworldq8.com",
+    "ar": "أرسلت من help.eworldq8.com"
   },
   "credits": {
-    "en": "Pictures, via Wikimedia Commons",
+    "en": "Pictures from Wikimedia Commons",
     "ar": "الصور من ويكيميديا كومنز"
   },
-  "guidesLede": {
-    "en": "Written to be followed on your own, in the order you should actually do things. Every one ends with when to stop and ask.",
-    "ar": "كُتبت لتتّبعها بنفسك، بالترتيب الذي ينبغي أن تفعل به الأمور فعلاً، وكلّ دليل ينتهي بمتى تتوقّف وتسأل."
-  },
-  "askAside": {
-    "en": "For when you cannot name the problem. Pick the device, pick what it is doing, and read what it usually turns out to be and what to try first.",
-    "ar": "لمن لا يستطيع تسمية المشكلة، فاختر الجهاز ثم اختر ما يحدث له واقرأ ما يكون عليه العطل عادةً وما تجرّبه أولاً."
-  },
-  "heroA": {
-    "en": "Something",
-    "ar": "في جهازك"
-  },
-  "heroB": {
-    "en": "broken?",
-    "ar": "خلل؟"
-  },
-  "stage1": {
-    "en": "You tell us",
-    "ar": "تخبرنا بما يحدث"
-  },
-  "stage2": {
-    "en": "We say what it is and what it costs",
-    "ar": "نخبرك بالعطل وبالتكلفة"
-  },
-  "stage3": {
-    "en": "You decide",
-    "ar": "تقرّر أنت"
-  },
-  "topicGuides": {
-    "en": "guides",
-    "ar": "أدلّة"
-  },
-  "topicGuide": {
-    "en": "guide",
-    "ar": "دليل"
+  "navAbout": {
+    "en": "About",
+    "ar": "عن الموقع"
   }
 };
 
@@ -284,12 +258,12 @@ const SERVICES = [
   {
     "key": "website-new",
     "name": {
-      "en": "Build you a website",
-      "ar": "نبني لك موقعاً إلكترونياً"
+      "en": "Build a website",
+      "ar": "بناء موقع إلكتروني"
     },
     "blurb": {
-      "en": "A site for your business, your shop or yourself. Written to load fast on a phone, because that is where most people will see it.",
-      "ar": "موقع لعملك أو لمتجرك أو لك أنت، مكتوب ليفتح بسرعة على الهاتف لأنّ أغلب الناس سيرونه من هناك."
+      "en": "A site for your business, your shop or yourself, built to load fast on a phone because that is where most people will see it.",
+      "ar": "موقع لعملك أو لمتجرك أو لك أنت، يفتح بسرعة على الهاتف لأن أكثر الناس يتصفحون منه."
     },
     "remote": true,
     "pic": "servers.jpg",
@@ -302,11 +276,11 @@ const SERVICES = [
     "key": "website-check",
     "name": {
       "en": "Check a website you already have",
-      "ar": "نفحص موقعك الحالي"
+      "ar": "فحص موقعك الحالي"
     },
     "blurb": {
-      "en": "Is it slow, is it secure, does it work properly on a phone, does Google know it exists. You get a plain list of what is wrong and what it takes to fix.",
-      "ar": "هل هو بطيء وهل هو آمن وهل يعمل كما ينبغي على الهاتف وهل تعرفه محركات البحث، فتحصل على قائمة واضحة بما فيه من خلل وبما يلزم لإصلاحه."
+      "en": "We look at its speed, its security, how it works on a phone and whether search engines can find it. You get a plain list of what is wrong and what it takes to fix.",
+      "ar": "نفحص سرعته وأمانه وعمله على الهاتف وظهوره في محركات البحث، ثم نعطيك قائمة واضحة بما فيه من خلل وما يلزم لإصلاحه."
     },
     "remote": true,
     "pic": "rj45.jpg",
@@ -324,8 +298,8 @@ const SERVICES = [
       "ar": "إصلاح الحاسوب المحمول"
     },
     "blurb": {
-      "en": "Will not start, running hot, screen gone, keyboard failing, slowed to a crawl, or liquid went where it should not.",
-      "ar": "لا يعمل أو يسخن أو انطفأت شاشته أو تعطّلت لوحة مفاتيحه أو صار بطيئاً جداً أو انسكب عليه سائل."
+      "en": "It will not start, it runs hot, the screen or the keyboard has failed, it has become very slow, or something was spilled on it.",
+      "ar": "لا يشتغل، أو يسخن، أو تعطلت شاشته أو لوحة مفاتيحه، أو صار بطيئا جدا، أو انسكب عليه سائل."
     },
     "remote": false,
     "pic": "usb-port.jpg",
@@ -343,8 +317,8 @@ const SERVICES = [
       "ar": "إصلاح الحاسوب المكتبي"
     },
     "blurb": {
-      "en": "Power problems, no display, crashes and blue screens, noisy fans, or a machine that has simply become too slow to use.",
-      "ar": "مشاكل في الطاقة أو لا صورة على الشاشة أو توقّف وشاشات زرقاء أو مراوح عالية الصوت أو جهاز صار أبطأ من أن يُستعمل."
+      "en": "Power problems, no picture, crashes and blue screens, noisy fans, or a machine that has become too slow to use.",
+      "ar": "عطل في الكهرباء، أو شاشة بلا صورة، أو توقف مفاجئ وشاشة زرقاء، أو مراوح عالية الصوت، أو بطء يعطلك عن العمل."
     },
     "remote": false,
     "pic": "thermal-paste.jpg",
@@ -361,8 +335,8 @@ const SERVICES = [
       "ar": "استرجاع الملفات"
     },
     "blurb": {
-      "en": "A drive that stopped being recognised, files deleted by accident, or a phone that will not turn on. Stop using the device and get in touch.",
-      "ar": "قرص لم يعد الجهاز يتعرّف عليه أو ملفات حُذفت بالخطأ أو هاتف لا يشتغل، فأوقف استعمال الجهاز وتواصل معنا."
+      "en": "A drive the computer no longer sees, files deleted by accident, or a phone that will not turn on. Stop using the device and get in touch.",
+      "ar": "قرص لم يعد الجهاز يتعرف إليه، أو ملفات حذفت بالخطأ، أو هاتف لا يشتغل، فتوقف عن استخدام الجهاز وتواصل معنا."
     },
     "remote": false,
     "pic": "hard-disk.jpg",
@@ -379,8 +353,8 @@ const SERVICES = [
       "ar": "التجهيز والإعداد"
     },
     "blurb": {
-      "en": "New machine, home or office network, printers, backups that actually run, and getting your accounts off one device and onto another.",
-      "ar": "جهاز جديد أو شبكة للمنزل أو المكتب أو طابعات أو نسخ احتياطي يعمل فعلاً أو نقل حساباتك من جهاز إلى آخر."
+      "en": "A new computer, a home or office network, printers, backups that run by themselves, and moving your accounts from one device to another.",
+      "ar": "جهاز جديد، أو شبكة للمنزل أو المكتب، أو طابعات، أو نسخ احتياطي يعمل وحده، أو نقل حساباتك من جهاز إلى آخر."
     },
     "remote": true,
     "pic": "network-cables.jpg",
@@ -430,7 +404,7 @@ const TRIAGE = {
         "key": "dead",
         "label": {
           "en": "Nothing happens when I press power",
-          "ar": "لا يحدث شيء عند الضغط على زر التشغيل"
+          "ar": "أضغط زر التشغيل ولا يحدث شيء"
         }
       },
       {
@@ -444,21 +418,21 @@ const TRIAGE = {
         "key": "slow",
         "label": {
           "en": "It works but it is very slow",
-          "ar": "يعمل لكنه بطيء جداً"
+          "ar": "يعمل لكنه بطيء جدا"
         }
       },
       {
         "key": "hot",
         "label": {
           "en": "It gets hot or the fan is loud",
-          "ar": "يسخن أو صوت المروحة عالٍ"
+          "ar": "يسخن أو صوت مروحته عال"
         }
       },
       {
         "key": "crash",
         "label": {
           "en": "It freezes, restarts or shows a blue screen",
-          "ar": "يتجمّد أو يعيد التشغيل أو تظهر شاشة زرقاء"
+          "ar": "يتجمد أو يعيد التشغيل أو تظهر شاشة زرقاء"
         }
       },
       {
@@ -481,7 +455,7 @@ const TRIAGE = {
         "key": "dead",
         "label": {
           "en": "Nothing happens when I press power",
-          "ar": "لا يحدث شيء عند الضغط على زر التشغيل"
+          "ar": "أضغط زر التشغيل ولا يحدث شيء"
         }
       },
       {
@@ -495,21 +469,21 @@ const TRIAGE = {
         "key": "slow",
         "label": {
           "en": "It works but it is very slow",
-          "ar": "يعمل لكنه بطيء جداً"
+          "ar": "يعمل لكنه بطيء جدا"
         }
       },
       {
         "key": "hot",
         "label": {
           "en": "It gets hot or the fan is loud",
-          "ar": "يسخن أو صوت المروحة عالٍ"
+          "ar": "يسخن أو صوت مروحته عال"
         }
       },
       {
         "key": "crash",
         "label": {
           "en": "It freezes, restarts or shows a blue screen",
-          "ar": "يتجمّد أو يعيد التشغيل أو تظهر شاشة زرقاء"
+          "ar": "يتجمد أو يعيد التشغيل أو تظهر شاشة زرقاء"
         }
       },
       {
@@ -525,7 +499,7 @@ const TRIAGE = {
         "key": "down",
         "label": {
           "en": "It will not load at all",
-          "ar": "لا يفتح إطلاقاً"
+          "ar": "لا يفتح أبدا"
         }
       },
       {
@@ -539,14 +513,14 @@ const TRIAGE = {
         "key": "mobile",
         "label": {
           "en": "It looks wrong on a phone",
-          "ar": "شكله غير سليم على الهاتف"
+          "ar": "لا يظهر كما يجب على الهاتف"
         }
       },
       {
         "key": "warning",
         "label": {
           "en": "The browser shows a warning about it",
-          "ar": "المتصفح يعرض تحذيراً بشأنه"
+          "ar": "يعرض المتصفح تحذيرا منه"
         }
       },
       {
@@ -560,7 +534,7 @@ const TRIAGE = {
         "key": "new",
         "label": {
           "en": "I do not have one yet",
-          "ar": "ليس لديّ موقع بعد"
+          "ar": "ليس لدي موقع بعد"
         }
       }
     ],
@@ -576,21 +550,21 @@ const TRIAGE = {
         "key": "battery",
         "label": {
           "en": "The battery drains very fast",
-          "ar": "البطارية تنفد بسرعة"
+          "ar": "البطارية تنتهي بسرعة"
         }
       },
       {
         "key": "storage",
         "label": {
           "en": "It says storage is full",
-          "ar": "يقول إنّ التخزين ممتلئ"
+          "ar": "يقول إن التخزين ممتلئ"
         }
       },
       {
         "key": "slow",
         "label": {
           "en": "It has become slow",
-          "ar": "صار بطيئاً"
+          "ar": "صار بطيئا"
         }
       },
       {
@@ -605,402 +579,377 @@ const TRIAGE = {
   "answers": {
     "laptop:dead": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "Usually the charger, the battery or the power circuit on the board.",
-        "ar": "غالباً الشاحن أو البطارية أو دائرة الطاقة على اللوحة."
+        "ar": "في الغالب الشاحن أو البطارية أو دائرة الكهرباء في اللوحة الأم."
       },
       "self": [
         {
           "en": "Try a different socket and, if you can, a different charger.",
-          "ar": "جرّب مقبساً آخر وشاحناً آخر إن أمكن."
+          "ar": "جرب مقبسا آخر، وشاحنا آخر إن وجد."
         },
         {
-          "en": "Hold the power button down for thirty seconds with the charger unplugged, then plug in and try again.",
-          "ar": "اضغط زر التشغيل ثلاثين ثانية والشاحن مفصول، ثم وصّله وجرّب مرة أخرى."
+          "en": "With the charger unplugged, hold the power button down for thirty seconds. Then plug it in and try again.",
+          "ar": "افصل الشاحن واضغط زر التشغيل ثلاثين ثانية، ثم أعد الشاحن وجرب من جديد."
         },
         {
-          "en": "Look for any light on the charger or the machine. Tell us whether you see one, it narrows this down a lot.",
-          "ar": "انظر هل يضيء أيّ مؤشر على الشاحن أو الجهاز، وأخبرنا بذلك لأنّه يضيّق الاحتمالات كثيراً."
+          "en": "Look for any light on the charger or the machine, and tell us whether you see one. It narrows things down a lot.",
+          "ar": "انظر إن كان في الشاحن أو الجهاز ضوء، وأخبرنا بذلك لأنه يقربنا من السبب كثيرا."
         }
       ]
     },
     "laptop:noscreen": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "Often the screen, its cable or the memory rather than the whole machine.",
-        "ar": "غالباً الشاشة أو كابلها أو الذاكرة، لا الجهاز كلّه."
+        "ar": "كثيرا ما تكون المشكلة في الشاشة أو سلكها أو الذاكرة، لا في الجهاز كله."
       },
       "self": [
         {
-          "en": "Plug it into an external monitor or a TV. If that picture works, the problem is the screen and not the computer.",
-          "ar": "وصّله بشاشة خارجية أو بتلفاز، فإن ظهرت الصورة فالمشكلة في الشاشة لا في الحاسوب."
+          "en": "Plug it into an external monitor or a TV. If a picture appears there, the problem is the screen and not the computer.",
+          "ar": "وصله بشاشة خارجية أو بتلفاز، فإن ظهرت الصورة عليها فالمشكلة في شاشته لا في الحاسوب."
         }
       ]
     },
     "laptop:slow": {
       "urgency": "low",
-      "bring": true,
       "likely": {
-        "en": "Nearly always a full or failing drive, too much starting at boot, or an old mechanical drive.",
-        "ar": "في الغالب قرص ممتلئ أو قرص بدأ يتعطّل أو برامج كثيرة تعمل مع الإقلاع."
+        "en": "Nearly always a full or failing drive, too many programs starting with it, or an old mechanical drive.",
+        "ar": "في الغالب قرص ممتلئ أو بدأ يتلف، أو برامج كثيرة تعمل مع تشغيله، أو قرص قديم من نوع HDD."
       },
       "self": [
         {
-          "en": "Check how much free space is left. Under ten per cent free will slow any machine down.",
-          "ar": "انظر كم بقي من مساحة فارغة، فأقلّ من عشرة بالمئة يُبطئ أيّ جهاز."
+          "en": "Check how much free space is left. Less than ten per cent slows any machine down.",
+          "ar": "انظر كم بقي من المساحة الفارغة، فإذا نزلت عن عشرة بالمئة صار أي جهاز بطيئا."
         },
         {
           "en": "Restart it. A machine left on for weeks slows down on its own.",
-          "ar": "أعد تشغيله، لأنّ جهازاً بقي يعمل أسابيع يبطؤ من تلقاء نفسه."
+          "ar": "أعد تشغيله، فالجهاز الذي يعمل أسابيع بلا توقف يبطؤ من تلقاء نفسه."
         }
       ]
     },
     "laptop:hot": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
-        "en": "Dust blocking the vents and dried thermal paste. Very common in hot climates, and it gets worse every summer.",
-        "ar": "غبار يسدّ الفتحات ومعجون حراري جفّ، وهذا شائع في المناخات الحارّة ويزداد كلّ صيف."
+        "en": "Dust in the vents and dried thermal paste. It is very common in hot climates and gets worse every summer.",
+        "ar": "غبار في الفتحات ومعجون حراري جف، وهذا شائع في الأجواء الحارة ويزيد كل صيف."
       },
       "self": [
         {
           "en": "Keep it on a hard flat surface, never on a bed or a cushion.",
-          "ar": "ضعه على سطح صلب مستوٍ، ولا تضعه على سرير أو وسادة."
+          "ar": "ضعه على سطح صلب مستو، لا على سرير أو وسادة."
         },
         {
-          "en": "Do not open it up to blow dust out with compressed air, that drives dust further in.",
-          "ar": "لا تفتحه لتنفخ الغبار بالهواء المضغوط لأنّ ذلك يدفعه إلى الداخل."
+          "en": "Do not blow compressed air into it, because that drives the dust further in.",
+          "ar": "لا تنفخ فيه الهواء المضغوط، لأنه يدفع الغبار إلى الداخل."
         }
       ]
     },
     "laptop:crash": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "A driver, the memory, or a drive that is starting to fail.",
-        "ar": "مشغّل برمجي أو الذاكرة أو قرص بدأ يتعطّل."
+        "ar": "برنامج تعريف أو الذاكرة أو قرص بدأ يتلف."
       },
       "self": [
         {
-          "en": "Write down what it says on the blue screen, or photograph it. That message points straight at the cause.",
-          "ar": "دوّن ما يظهر على الشاشة الزرقاء أو صوّره، فتلك الرسالة تشير إلى السبب مباشرة."
+          "en": "Write down what the blue screen says, or photograph it. That message points at the cause.",
+          "ar": "صور الشاشة الزرقاء أو اكتب ما فيها، ففي تلك الرسالة دليل على السبب."
         }
       ]
     },
     "laptop:liquid": {
       "urgency": "urgent",
-      "bring": true,
       "likely": {
-        "en": "Liquid keeps corroding the board for as long as there is power on it.",
-        "ar": "السائل يستمرّ في إتلاف اللوحة ما دامت فيها كهرباء."
+        "en": "Liquid keeps damaging the board for as long as there is power on it.",
+        "ar": "السائل يتلف اللوحة ما دامت الكهرباء فيها."
       },
       "self": [
         {
-          "en": "Turn it off now. Hold power down until it dies, do not shut down normally.",
-          "ar": "أطفئه الآن، واضغط زر التشغيل حتى ينطفئ ولا تُغلقه بالطريقة المعتادة."
+          "en": "Turn it off now. Hold the power button until everything goes dark, and do not shut it down from the menu.",
+          "ar": "أطفئه الآن بالضغط على زر التشغيل حتى تنطفئ الأضواء كلها، ولا تغلقه من القائمة."
         },
         {
           "en": "Unplug the charger and do not plug it back in.",
-          "ar": "افصل الشاحن ولا تُعده."
+          "ar": "افصل الشاحن ولا تعده."
         },
         {
-          "en": "Turn it upside down like a tent so liquid drains out rather than in.",
-          "ar": "اقلبه كالخيمة ليخرج السائل بدل أن يدخل."
+          "en": "Turn it upside down like a tent so the liquid drains out and not further in.",
+          "ar": "اقلبه مثل الخيمة حتى يخرج السائل ولا ينزل إلى الداخل."
         },
         {
           "en": "Do not use rice, and do not use a hairdryer.",
-          "ar": "لا تستعمل الأرزّ ولا مجفّف الشعر."
+          "ar": "لا تضعه في الأرز ولا تستخدم مجفف الشعر."
         }
       ]
     },
     "laptop:files": {
       "urgency": "urgent",
-      "bring": true,
       "likely": {
-        "en": "Either a deleted file that is still recoverable, or a drive that is failing.",
-        "ar": "إمّا ملف محذوف ما زال قابلاً للاسترجاع وإمّا قرص بدأ يتعطّل."
+        "en": "Either a deleted file that can still be brought back, or a drive that is failing.",
+        "ar": "إما ملف محذوف ما زال استرجاعه ممكنا وإما قرص بدأ يتلف."
       },
       "self": [
         {
-          "en": "Stop using the machine now. Every minute it runs can overwrite what we would recover.",
-          "ar": "أوقف استعمال الجهاز الآن، لأنّ كلّ دقيقة تشغيل قد تطمس ما يمكن استرجاعه."
+          "en": "Stop using the machine now. Every minute it runs can write over the missing files.",
+          "ar": "توقف عن استخدام الجهاز الآن، لأن كل دقيقة يعمل فيها قد تكتب فوق الملفات المفقودة."
         },
         {
           "en": "Do not install recovery software onto the same drive.",
-          "ar": "لا تُثبّت برامج استرجاع على القرص نفسه."
+          "ar": "لا تثبت برنامج استرجاع على القرص نفسه."
         }
       ]
     },
     "desktop:dead": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "Usually the power supply, the wall socket or the power button itself.",
-        "ar": "غالباً مزوّد الطاقة أو المقبس أو زر التشغيل نفسه."
+        "ar": "في الغالب مزود الطاقة أو المقبس أو زر التشغيل نفسه."
       },
       "self": [
         {
           "en": "Try a different socket and a different power cable.",
-          "ar": "جرّب مقبساً آخر وكابل طاقة آخر."
+          "ar": "جرب مقبسا آخر وسلك كهرباء آخر."
         },
         {
-          "en": "Check the switch on the back of the power supply is set to on.",
-          "ar": "تأكّد أنّ مفتاح مزوّد الطاقة خلف الجهاز في وضع التشغيل."
+          "en": "Check that the switch on the back of the power supply is on.",
+          "ar": "تأكد من أن مفتاح مزود الطاقة خلف الجهاز على وضع التشغيل."
         }
       ]
     },
     "desktop:noscreen": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "Often the memory, the graphics card or the cable to the monitor.",
-        "ar": "غالباً الذاكرة أو كرت الشاشة أو الكابل الموصول بالشاشة."
+        "ar": "كثيرا ما يكون السبب الذاكرة أو كرت الشاشة أو سلكها."
       },
       "self": [
         {
           "en": "Try a different cable and a different input on the monitor.",
-          "ar": "جرّب كابلاً آخر ومدخلاً آخر في الشاشة."
+          "ar": "جرب سلكا آخر ومدخلا آخر في الشاشة."
         },
         {
-          "en": "Listen for beeps when it starts. The pattern tells us what failed.",
-          "ar": "أنصت للأصوات التنبيهية عند التشغيل لأنّ نمطها يدلّ على العطل."
+          "en": "Listen for beeps when it starts, and tell us how many. The pattern points at the part that failed.",
+          "ar": "استمع إلى الصفير عند التشغيل وأخبرنا بعدده، فهو يدل على القطعة المعطلة."
         }
       ]
     },
     "desktop:slow": {
       "urgency": "low",
-      "bring": true,
       "likely": {
-        "en": "A full or failing drive, too much starting at boot, or a machine still running on a mechanical drive.",
-        "ar": "قرص ممتلئ أو بدأ يتعطّل أو برامج كثيرة تعمل مع الإقلاع."
+        "en": "A full or failing drive, too many programs starting with it, or an old mechanical drive.",
+        "ar": "قرص ممتلئ أو بدأ يتلف، أو برامج كثيرة تعمل مع تشغيله، أو قرص قديم من نوع HDD."
       },
       "self": [
         {
           "en": "Check how much free space is left on the main drive.",
-          "ar": "انظر كم بقي من مساحة فارغة على القرص الأساسي."
+          "ar": "انظر كم بقي من المساحة الفارغة في القرص الأساسي."
         },
         {
           "en": "Restart it before anything else.",
-          "ar": "أعد تشغيله قبل أيّ شيء آخر."
+          "ar": "أعد تشغيله قبل أي شيء آخر."
         }
       ]
     },
     "desktop:hot": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "Dust in the fans and heatsinks, or a fan that has stopped turning.",
-        "ar": "غبار في المراوح والمشتّتات أو مروحة توقّفت عن الدوران."
+        "ar": "غبار في المراوح والمبردات، أو مروحة توقفت عن الدوران."
       },
       "self": [
         {
-          "en": "Check the vents are not against a wall or inside a closed cabinet.",
-          "ar": "تأكّد أنّ الفتحات ليست ملاصقة لجدار ولا داخل خزانة مغلقة."
+          "en": "Check that the vents are not against a wall or inside a closed cabinet.",
+          "ar": "تأكد من أن الفتحات ليست ملاصقة لجدار ولا داخل خزانة مغلقة."
         }
       ]
     },
     "desktop:crash": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
-        "en": "Memory, power supply, overheating, or a failing drive.",
-        "ar": "الذاكرة أو مزوّد الطاقة أو ارتفاع الحرارة أو قرص بدأ يتعطّل."
+        "en": "The memory, the power supply, heat, or a failing drive.",
+        "ar": "الذاكرة أو مزود الطاقة أو الحرارة أو قرص بدأ يتلف."
       },
       "self": [
         {
           "en": "Photograph any error message you see. It saves a lot of guessing.",
-          "ar": "صوّر أيّ رسالة خطأ تظهر لك، فذلك يوفّر كثيراً من التخمين."
+          "ar": "صور أي رسالة خطأ تظهر لك، فذلك يغني عن كثير من التخمين."
         }
       ]
     },
     "desktop:files": {
       "urgency": "urgent",
-      "bring": true,
       "likely": {
-        "en": "Either a deleted file still on the drive, or a drive that is failing.",
-        "ar": "إمّا ملف محذوف ما زال على القرص وإمّا قرص بدأ يتعطّل."
+        "en": "Either a deleted file that is still on the drive, or a drive that is failing.",
+        "ar": "إما ملف محذوف ما زال على القرص وإما قرص بدأ يتلف."
       },
       "self": [
         {
-          "en": "Stop using the machine. Continuing to use it can overwrite what we would recover.",
-          "ar": "أوقف استعمال الجهاز، لأنّ الاستمرار قد يطمس ما يمكن استرجاعه."
+          "en": "Stop using the machine. Carrying on can write over the missing files.",
+          "ar": "توقف عن استخدام الجهاز، لأن الاستمرار قد يكتب فوق الملفات المفقودة."
         }
       ]
     },
     "website:down": {
       "urgency": "urgent",
-      "bring": false,
       "likely": {
-        "en": "An expired domain, expired hosting, a DNS change, or the server is down.",
-        "ar": "انتهاء صلاحية النطاق أو الاستضافة أو تغيير في إعدادات DNS أو توقّف الخادم."
+        "en": "An expired domain, expired hosting, a DNS change, or a server that is down.",
+        "ar": "نطاق انتهى أو استضافة انتهت أو تغيير في إعدادات DNS أو خادم متوقف."
       },
       "self": [
         {
-          "en": "Try it on mobile data rather than wifi. If it loads there, the problem is local to your network.",
-          "ar": "جرّبه على بيانات الهاتف بدل الواي فاي، فإن فتح هناك فالمشكلة في شبكتك أنت."
+          "en": "Try it on mobile data and not on Wi-Fi. If it loads there, the problem is in your own network.",
+          "ar": "جربه ببيانات الجوال لا بالواي فاي، فإن فتح فالمشكلة في شبكتك."
         },
         {
           "en": "Check your email for renewal notices. An expired domain is the most common cause and the quickest to fix.",
-          "ar": "راجع بريدك بحثاً عن إشعارات التجديد، لأنّ انتهاء النطاق أشيع الأسباب وأسرعها إصلاحاً."
+          "ar": "ابحث في بريدك عن رسائل التجديد، فانتهاء النطاق أكثر الأسباب شيوعا وأسرعها إصلاحا."
         }
       ]
     },
     "website:slow": {
       "urgency": "low",
-      "bring": false,
       "likely": {
-        "en": "Oversized images, cheap shared hosting, or too many plugins doing work on every visit.",
-        "ar": "صور كبيرة الحجم أو استضافة مشتركة رخيصة أو إضافات كثيرة تعمل مع كلّ زيارة."
+        "en": "Large images, cheap shared hosting, or too many plugins working on every visit.",
+        "ar": "صور كبيرة، أو استضافة مشتركة رخيصة، أو إضافات كثيرة تعمل مع كل زيارة."
       },
       "self": [
         {
-          "en": "Open it on a phone on mobile data. That is the speed most of your visitors actually get.",
-          "ar": "افتحه على هاتف ببيانات الجوّال، فتلك هي السرعة التي يحصل عليها زوّارك فعلاً."
+          "en": "Open it on a phone on mobile data. That is the speed most of your visitors get.",
+          "ar": "افتحه من هاتف ببيانات الجوال، فهذه هي السرعة التي يراها أكثر زوارك."
         }
       ]
     },
     "website:mobile": {
       "urgency": "low",
-      "bring": false,
       "likely": {
-        "en": "A layout built for a desktop screen and never tested on a phone.",
-        "ar": "تصميم بُني لشاشة مكتبية ولم يُجرَّب على هاتف قطّ."
+        "en": "A layout made for a desktop screen and never tested on a phone.",
+        "ar": "تصميم وضع لشاشة الحاسوب ولم يجرب على هاتف."
       },
       "self": [
         {
-          "en": "Open it on your own phone and note which parts run off the edge or need pinching to read.",
-          "ar": "افتحه على هاتفك ولاحظ أيّ الأجزاء يخرج عن حدّ الشاشة أو يحتاج إلى تكبير لتقرأه."
+          "en": "Open it on your own phone and note which parts run off the edge or need zooming to read.",
+          "ar": "افتحه من هاتفك وانظر أي الأجزاء يخرج عن الشاشة أو يحتاج إلى تكبير حتى تقرأه."
         }
       ]
     },
     "website:warning": {
       "urgency": "urgent",
-      "bring": false,
       "likely": {
-        "en": "Either an expired security certificate, which is quick, or the site has been compromised, which is not.",
-        "ar": "إمّا شهادة أمان انتهت وهذا سريع، وإمّا الموقع اختُرق وهذا ليس سريعاً."
+        "en": "Either an expired security certificate, which is quick to fix, or a site that has been hacked, which is not.",
+        "ar": "إما شهادة أمان انتهت وإصلاحها سريع، وإما موقع اخترق وإصلاحه يطول."
       },
       "self": [
         {
           "en": "Stop entering passwords or card details on it until it is checked.",
-          "ar": "لا تُدخل كلمات مرور ولا بيانات بطاقات فيه حتى يُفحص."
+          "ar": "لا تكتب فيه كلمة مرور ولا رقم بطاقة حتى يفحص."
         },
         {
-          "en": "Note the exact wording of the warning, it separates the two cases.",
-          "ar": "دوّن نصّ التحذير بدقّة لأنّه يفرّق بين الحالتين."
+          "en": "Note the exact wording of the warning, because it separates the two cases.",
+          "ar": "اكتب نص التحذير كما هو، لأنه يفرق بين الحالتين."
         }
       ]
     },
     "website:google": {
       "urgency": "low",
-      "bring": false,
       "likely": {
         "en": "The site may be blocking search engines, may have no proper titles, or may simply be too new.",
-        "ar": "قد يكون الموقع يمنع محركات البحث أو بلا عناوين سليمة أو أنّه جديد فحسب."
+        "ar": "قد يكون الموقع يمنع محركات البحث، أو بلا عناوين واضحة، أو ما زال جديدا."
       },
       "self": [
         {
-          "en": "Search for your exact domain name. If nothing comes back at all, it is likely being blocked rather than ranked badly.",
-          "ar": "ابحث عن اسم نطاقك بالضبط، فإن لم يظهر شيء إطلاقاً فالأرجح أنّه محجوب لا أنّ ترتيبه ضعيف."
+          "en": "Search for your exact domain name. If nothing comes back at all, the site is probably blocked and not just ranked low.",
+          "ar": "ابحث عن اسم نطاقك كما هو، فإن لم يظهر شيء فالغالب أن الموقع محجوب عن البحث لا أن ترتيبه متأخر."
         }
       ]
     },
     "website:new": {
       "urgency": "low",
-      "bring": false,
       "likely": {
-        "en": "Nothing is broken. This is the part where we talk about what the site is for.",
-        "ar": "لا شيء معطّل، وهنا نتحدّث عن الغرض من الموقع."
+        "en": "Nothing is broken here, so we start with what the site is for.",
+        "ar": "لا عطل هنا، فنبدأ بالسؤال عن الغرض من الموقع."
       },
       "self": [
         {
-          "en": "Have a think about what you want a visitor to do: call you, buy something, or find your address.",
-          "ar": "فكّر فيما تريد من الزائر أن يفعله: أن يتّصل بك أو يشتري أو يجد عنوانك."
+          "en": "Decide what a visitor should do: call you, buy something, or find your address.",
+          "ar": "حدد ما تريد من الزائر أن يفعله، كأن يتصل بك أو يشتري أو يعرف عنوانك."
         }
       ]
     },
     "phone:screen": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
-        "en": "The glass, the display underneath, or both.",
-        "ar": "الزجاج أو الشاشة تحته أو كلاهما."
+        "en": "The glass, the display under it, or both.",
+        "ar": "الزجاج أو الشاشة التي تحته أو كلاهما."
       },
       "self": [
         {
           "en": "Stop using it if glass is coming loose, and keep it out of a pocket with keys.",
-          "ar": "توقّف عن استعماله إن كان الزجاج يتفكّك، ولا تضعه في جيب فيه مفاتيح."
+          "ar": "إن كان الزجاج يتساقط فلا تستخدمه، ولا تضعه في جيب فيه مفاتيح."
         }
       ]
     },
     "phone:battery": {
       "urgency": "low",
-      "bring": true,
       "likely": {
-        "en": "A worn battery. Most phones need one after two or three years.",
-        "ar": "بطارية استهلكت عمرها، وأغلب الهواتف تحتاج بطارية بعد سنتين أو ثلاث."
+        "en": "A worn battery. Most phones need a new one after two or three years.",
+        "ar": "بطارية ضعفت مع الاستعمال، وأكثر الهواتف تحتاج إلى بطارية جديدة بعد سنتين أو ثلاث."
       },
       "self": [
         {
-          "en": "Check the battery health screen in settings if your phone has one.",
-          "ar": "راجع شاشة حالة البطارية في الإعدادات إن كان هاتفك يوفّرها."
+          "en": "Check the battery health screen in the settings, if your phone has one.",
+          "ar": "افتح شاشة صحة البطارية في الإعدادات إن كانت في هاتفك."
         }
       ]
     },
     "phone:storage": {
       "urgency": "low",
-      "bring": false,
       "likely": {
         "en": "Photos and videos, almost always.",
-        "ar": "الصور ومقاطع الفيديو في الغالب الأعمّ."
+        "ar": "الصور والفيديو في الغالب."
       },
       "self": [
         {
-          "en": "Look at which apps are using the most space in settings before deleting anything.",
-          "ar": "انظر في الإعدادات أيّ التطبيقات يشغل أكبر مساحة قبل أن تحذف شيئاً."
+          "en": "See in the settings which apps use the most space before you delete anything.",
+          "ar": "انظر في الإعدادات أي التطبيقات يأخذ أكبر مساحة قبل أن تحذف شيئا."
         }
       ]
     },
     "phone:slow": {
       "urgency": "low",
-      "bring": false,
       "likely": {
-        "en": "Full storage, an old battery being throttled, or an update that the hardware struggles with.",
-        "ar": "تخزين ممتلئ أو بطارية قديمة يُخفَّض الأداء بسببها أو تحديث يثقل على الجهاز."
+        "en": "Full storage, an old battery that slows the phone down, or an update that is heavy for it.",
+        "ar": "تخزين ممتلئ، أو بطارية قديمة تبطئ الهاتف، أو تحديث ثقيل عليه."
       },
       "self": [
         {
-          "en": "Restart it, then check free storage.",
-          "ar": "أعد تشغيله ثم انظر المساحة الفارغة."
+          "en": "Restart it, then check the free storage.",
+          "ar": "أعد تشغيله ثم انظر إلى المساحة الفارغة."
         }
       ]
     },
     "phone:dead": {
       "urgency": "normal",
-      "bring": true,
       "likely": {
         "en": "The charging port, the cable or the battery.",
-        "ar": "منفذ الشحن أو الكابل أو البطارية."
+        "ar": "منفذ الشحن أو السلك أو البطارية."
       },
       "self": [
         {
           "en": "Try a different cable and a different plug.",
-          "ar": "جرّب كابلاً آخر وقابساً آخر."
+          "ar": "جرب سلكا آخر ورأس شاحن آخر."
         },
         {
           "en": "Look closely into the charging port for lint. It collects there and blocks the connection.",
-          "ar": "انظر داخل منفذ الشحن بحثاً عن وبر، فهو يتجمّع هناك ويمنع التوصيل."
+          "ar": "انظر جيدا داخل منفذ الشحن، فالوبر يتجمع فيه ويمنع التوصيل."
         }
       ]
     }
   }
 };
 
-/* Left deliberately unset. Inventing a price or a phone number on a page
-   customers will act on is worse than leaving it out, and a gate fails the
-   build if either is filled with a placeholder. */
+/* A contact detail that is null does not show on the page, and the preflight
+   fails when one is filled with a placeholder. */
 const CONTACT = {
   "email": "mail@eworldq8.com",
   "phone": null,
