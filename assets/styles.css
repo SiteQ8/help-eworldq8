@@ -322,6 +322,7 @@ p { margin: 0; }
 .askform .f-what, .askform .btn, .askform .form-err { grid-column: 1 / -1; }
 .askform input, .askform select, .askform textarea { font-family: var(--sans); font-size: var(--t-body); padding: .8rem 1rem;
   border: 0; background: var(--card); color: var(--ink); min-height: 56px; }
+.askform select { border-inline-end: 14px solid var(--card); } /* keeps the arrow off the edge */
 .askform input::placeholder, .askform textarea::placeholder { color: var(--ink-2); }
 .askform textarea { resize: vertical; min-height: 128px; }
 .askform input:focus, .askform select:focus, .askform textarea:focus { outline: 3px solid var(--ink); outline-offset: 0; }
@@ -437,7 +438,7 @@ p { margin: 0; }
   .gtiles li:nth-child(even) .ptile-pic { order: 0; }
   .gtiles li:last-child:nth-child(odd) { grid-column: auto; }
 }
-.guides-top { padding-block: clamp(3rem, 6vw, 5rem) 1rem; }
+.guides-top { padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
 .guides-top h1 { font-size: var(--t-head); }
 .guides-top .lede { margin-block-start: 1rem; font-size: var(--t-lead); color: var(--ink-2); max-width: 56ch; }
 
@@ -456,6 +457,6 @@ p { margin: 0; }
 .is-ar .topic-w { line-height: 1.15; }
 .is-ar .opt { line-height: 1.35; }
 .is-ar .hero-sent, .is-ar .r-likely, .is-ar .guide-steps li, .is-ar .guide-lede, .is-ar .topics-lede, .is-ar .ask-lede, .is-ar .sheet-p, .is-ar .stage figcaption p { line-height: 1.8; }
-.is-ar .contact-item b { direction: ltr; text-align: start; }
+.is-ar .contact-item b { direction: ltr; text-align: right; } /* the address reads left to right and stands at the right edge */
 .is-ar .contact-mail b { font-family: var(--sans); }
 .is-ar .hit-sum { margin-inline-start: calc(22px + .7rem); }
