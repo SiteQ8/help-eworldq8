@@ -16,9 +16,7 @@
   --navy:     #0b3d66;   /* the deep field */
   --blue-f:   #0b3d66;
   --alert:    #b3281f;
-  --alert-t:  #fbe3e0;
   --note:     #7a5200;
-  --note-t:   #fff0c7;
   --sans:     "Inter", ui-sans-serif, system-ui, sans-serif;
   --arabic:   "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
 
@@ -225,15 +223,16 @@ p { margin: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .r-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .r-flag, .flag { font-size: var(--t-small); font-weight: 800; padding: .35rem .75rem; white-space: nowrap; }
-.r-urgent, .flag-urgent { background: var(--alert-t); color: var(--alert); }
-.r-normal, .flag-normal { background: var(--note-t); color: var(--note); }
+.r-flag, .flag { background: var(--white); border: 2px solid currentColor; }
+.r-urgent, .flag-urgent { color: var(--alert); }
+.r-normal, .flag-normal { color: var(--note); }
 .r-likely { margin-block-start: 1rem; font-size: var(--t-lead); line-height: 1.4; }
 .r-sub { margin-block: 1.4rem .6rem; font-weight: 800; }
 .r-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
 .r-list li { padding-inline-start: 1.8rem; position: relative; }
 .r-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .55em; width: 16px; height: 6px; background: var(--blue); }
 .r-guide { margin-block-start: 1.4rem; }
-.r-guide a { font-weight: 700; }
+.r-guide a { font-weight: 700; color: var(--white); }
 .r-next { margin-block-start: 1.4rem; font-weight: 600; }
 .result .btn { margin-block-start: 1.2rem; }
 .r-fine { margin-block-start: 1.2rem; font-size: var(--t-small); }

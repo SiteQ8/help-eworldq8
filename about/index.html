@@ -1,70 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About eWorld Help</title>
-<meta name="description" content="A help site for problems with computers, phones and websites, with guides in Arabic and English you can follow yourself and two questions that lead to the likely cause.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>eWorld Help | Your problem, its usual cause and what to do first</title>
+<meta name="description" content="A problem with your computer or phone? Fix it yourself.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://help.eworldq8.com/about/">
-<link rel="alternate" hreflang="en" href="https://help.eworldq8.com/about/">
 <link rel="alternate" hreflang="ar" href="https://help.eworldq8.com/about/ar/">
+<link rel="alternate" hreflang="en" href="https://help.eworldq8.com/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About eWorld Help">
-<meta property="og:description" content="A help site for problems with computers, phones and websites, with guides in Arabic and English you can follow yourself and two questions that lead to the likely cause.">
+<meta property="og:title" content="eWorld Help | Your problem, its usual cause and what to do first">
+<meta property="og:description" content="A problem with your computer or phone? Fix it yourself.">
 <meta property="og:url" content="https://help.eworldq8.com/about/">
-<meta property="og:image" content="https://help.eworldq8.com/about/share.jpg">
+<meta property="og:image" content="https://help.eworldq8.com/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="eworld-find.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>eWorld Help</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the site</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1 class="long">About <span class="name">eWorld Help</span></h1>
-        <p class="lead">A help site for problems with computers, phones and websites, with guides in Arabic and English you can follow yourself and two questions that lead to the likely cause.</p>
-        <p class="lead">Every guide gives its steps in order and ends with when to stop and ask, because the wrong step can ruin what could still have been fixed.</p>
-        <p class="actions"><a class="btn" href="../">Open the site</a></p>
-      </div>
-      <div class="stage alone">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-      </div>
-    </div>
+<body class="f-index">
+<a class="skip" href="#table">Skip to the table of problems</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/help-eworldq8">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" href="../">Open the site</a></nav></div></header>
+<main>
+<div class="first">
+  <div class="name"><h1><img src="../assets/img/logo@2x.png" width="1040" height="203" alt="eWorld"> <span>Help</span></h1><p class="ask">When a computer, a phone or a website stops working, type what you see or choose it from the table. You read the usual cause, what to try first, and when to stop and ask.</p></div>
+  <div class="side"><figure class="film"><video src="flow-tall.mp4" poster="flow-tall.jpg" data-phone="flow-phone" width="780" height="1560" loop muted playsinline preload="metadata" aria-label="Ten seconds of eWorld Help: the word coffee typed in the search opens the guide for a spilled drink, with what to do now and when to stop and ask"></video><button type="button" hidden></button><figcaption>The word coffee finds the guide for a spilled drink, with the steps in their order and when to stop and ask.</figcaption></figure></div>
+  <section class="table" id="table"><h2>Problems and their usual causes</h2><p>A problem that is underlined has a full guide on the site.</p><div class="find" hidden><div><label for="word">A word from the problem</label><input id="word" type="search" autocomplete="off"></div><div><button type="button" value="laptop" aria-pressed="false">Laptop</button><button type="button" value="desktop" aria-pressed="false">Desktop PC</button><button type="button" value="website" aria-pressed="false">A website</button><button type="button" value="phone" aria-pressed="false">Phone or tablet</button></div></div>
+    <table class="fix"><thead><tr><th scope="col">What you see</th><th scope="col">Usual cause</th><th scope="col">Try this first</th></tr></thead><tbody data-d="laptop"><tr class="dev"><th colspan="3" scope="colgroup">Laptop</th></tr><tr><th scope="row"><a href="../guides/laptop-will-not-turn-on/">Nothing happens when I press power</a></th><td data-h="Usual cause">Usually the charger, the battery or the power circuit on the board.</td><td data-h="Try this first">Try a different socket and, if you can, a different charger.</td></tr><tr><th scope="row"><a href="../guides/laptop-will-not-turn-on/">It turns on but the screen stays black</a></th><td data-h="Usual cause">Often the screen, its cable or the memory rather than the whole machine.</td><td data-h="Try this first">Plug it into an external monitor or a TV. If a picture appears there, the problem is the screen and not the computer.</td></tr><tr><th scope="row"><a href="../guides/computer-is-very-slow/">It works but it is very slow</a></th><td data-h="Usual cause">Nearly always a full or failing drive, too many programs starting with it, or an old mechanical drive.</td><td data-h="Try this first">Check how much free space is left. Less than ten per cent slows any machine down.</td></tr><tr><th scope="row"><a href="../guides/laptop-overheating/">It gets hot or the fan is loud</a></th><td data-h="Usual cause">Dust in the vents and dried thermal paste. It is very common in hot climates and gets worse every summer.</td><td data-h="Try this first">Keep it on a hard flat surface, never on a bed or a cushion.</td></tr><tr><th scope="row"><a href="../guides/blue-screen-and-restarts/">It freezes, restarts or shows a blue screen</a></th><td data-h="Usual cause">A driver, the memory, or a drive that is starting to fail.</td><td data-h="Try this first">Write down what the blue screen says, or photograph it. That message points at the cause.</td></tr><tr><th scope="row"><b>Urgent</b><a href="../guides/liquid-spilled-on-laptop/">Something spilled on it</a></th><td data-h="Usual cause">Liquid keeps damaging the board for as long as there is power on it.</td><td data-h="Try this first">Turn it off now. Hold the power button until everything goes dark, and do not shut it down from the menu.</td></tr><tr><th scope="row"><b>Urgent</b><a href="../guides/recover-deleted-files/">My files are missing</a></th><td data-h="Usual cause">Either a deleted file that can still be brought back, or a drive that is failing.</td><td data-h="Try this first">Stop using the machine now. Every minute it runs can write over the missing files.</td></tr></tbody><tbody data-d="desktop"><tr class="dev"><th colspan="3" scope="colgroup">Desktop PC</th></tr><tr><th scope="row">Nothing happens when I press power</th><td data-h="Usual cause">Usually the power supply, the wall socket or the power button itself.</td><td data-h="Try this first">Try a different socket and a different power cable.</td></tr><tr><th scope="row">It turns on but the screen stays black</th><td data-h="Usual cause">Often the memory, the graphics card or the cable to the monitor.</td><td data-h="Try this first">Try a different cable and a different input on the monitor.</td></tr><tr><th scope="row"><a href="../guides/computer-is-very-slow/">It works but it is very slow</a></th><td data-h="Usual cause">A full or failing drive, too many programs starting with it, or an old mechanical drive.</td><td data-h="Try this first">Check how much free space is left on the main drive.</td></tr><tr><th scope="row">It gets hot or the fan is loud</th><td data-h="Usual cause">Dust in the fans and heatsinks, or a fan that has stopped turning.</td><td data-h="Try this first">Check that the vents are not against a wall or inside a closed cabinet.</td></tr><tr><th scope="row"><a href="../guides/blue-screen-and-restarts/">It freezes, restarts or shows a blue screen</a></th><td data-h="Usual cause">The memory, the power supply, heat, or a failing drive.</td><td data-h="Try this first">Photograph any error message you see. It saves a lot of guessing.</td></tr><tr><th scope="row"><b>Urgent</b><a href="../guides/recover-deleted-files/">My files are missing</a></th><td data-h="Usual cause">Either a deleted file that is still on the drive, or a drive that is failing.</td><td data-h="Try this first">Stop using the machine. Carrying on can write over the missing files.</td></tr></tbody><tbody data-d="website"><tr class="dev"><th colspan="3" scope="colgroup">A website</th></tr><tr><th scope="row"><b>Urgent</b><a href="../guides/website-is-down/">It will not load at all</a></th><td data-h="Usual cause">An expired domain, expired hosting, a DNS change, or a server that is down.</td><td data-h="Try this first">Try it on mobile data and not on Wi-Fi. If it loads there, the problem is in your own network.</td></tr><tr><th scope="row"><a href="../guides/website-is-slow/">It loads but it is slow</a></th><td data-h="Usual cause">Large images, cheap shared hosting, or too many plugins working on every visit.</td><td data-h="Try this first">Open it on a phone on mobile data. That is the speed most of your visitors get.</td></tr><tr><th scope="row">It looks wrong on a phone</th><td data-h="Usual cause">A layout made for a desktop screen and never tested on a phone.</td><td data-h="Try this first">Open it on your own phone and note which parts run off the edge or need zooming to read.</td></tr><tr><th scope="row"><b>Urgent</b><a href="../guides/is-my-website-secure/">The browser shows a warning about it</a></th><td data-h="Usual cause">Either an expired security certificate, which is quick to fix, or a site that has been hacked, which is not.</td><td data-h="Try this first">Stop entering passwords or card details on it until it is checked.</td></tr><tr><th scope="row">It does not show up on Google</th><td data-h="Usual cause">The site may be blocking search engines, may have no proper titles, or may simply be too new.</td><td data-h="Try this first">Search for your exact domain name. If nothing comes back at all, the site is probably blocked and not just ranked low.</td></tr></tbody><tbody data-d="phone"><tr class="dev"><th colspan="3" scope="colgroup">Phone or tablet</th></tr><tr><th scope="row">The screen is cracked</th><td data-h="Usual cause">The glass, the display under it, or both.</td><td data-h="Try this first">Stop using it if glass is coming loose, and keep it out of a pocket with keys.</td></tr><tr><th scope="row"><a href="../guides/phone-battery-draining/">The battery drains very fast</a></th><td data-h="Usual cause">A worn battery. Most phones need a new one after two or three years.</td><td data-h="Try this first">Check the battery health screen in the settings, if your phone has one.</td></tr><tr><th scope="row"><a href="../guides/phone-storage-full/">It says storage is full</a></th><td data-h="Usual cause">Photos and videos, almost always.</td><td data-h="Try this first">See in the settings which apps use the most space before you delete anything.</td></tr><tr><th scope="row">It has become slow</th><td data-h="Usual cause">Full storage, an old battery that slows the phone down, or an update that is heavy for it.</td><td data-h="Try this first">Restart it, then check the free storage.</td></tr><tr><th scope="row">It will not turn on</th><td data-h="Usual cause">The charging port, the cable or the battery.</td><td data-h="Try this first">Try a different cable and a different plug.</td></tr></tbody></table><p class="none" hidden>No problem here has that word. Try another one, or search on the site itself.</p>
   </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
+  <div class="more"><section><h2>Three guides that belong to no device</h2><ul class="alone"><li><a href="../guides/wifi-keeps-dropping/">Wi-Fi that keeps dropping</a></li><li><a href="../guides/spotting-a-scam-message/">A message that may be a scam</a></li><li><a href="../guides/set-up-a-backup/">A backup that runs by itself</a></li></ul></section>
+  <section><h2>If it is still broken</h2><p>Write to us and say what you see. The form at the end of the front page puts it into an email and opens it in your own mail app. Nothing reaches us until you send it.</p><a class="mail" dir="ltr" href="mailto:mail@eworldq8.com">mail@eworldq8.com</a></section></div>
+</div>
+<section class="wrap rest"><h2>What the site does not do</h2><ul class="limits"><li>It does not see your device. It gives the usual cause and not a diagnosis, and two machines can show the same fault for different reasons. So every guide ends with when to stop and ask.</li><li>It has no phone number and no price list. Asking is free, and no work starts before you agree to its cost.</li><li>It does not know what you would lose. Save a copy of your important files before you try a step.</li></ul></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>This site is the work of Ali AlEnezi at eWorld and does not represent the makers of the devices and programs it names. The guides give the usual causes and do not diagnose your machine. Save a copy of your important files before you try a step, and stop if you see something the guide does not describe.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/help-eworldq8">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>eWorld Help is the work of <a href="https://3li.info">Ali AlEnezi</a> at eWorld, a senior security architect in Kuwait and the author of <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>. It does not represent the makers of the devices and programs it names.</p><p>The keyboard in the film was photographed by KV MEHSHAN, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, from <a href="https://commons.wikimedia.org/wiki/File:Keyboard_laptop.jpg">Wikimedia Commons</a>.</p></div><ul><li><a href="https://github.com/SiteQ8/help-eworldq8">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

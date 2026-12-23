@@ -1,19 +1,16 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="eWorld Help">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> eWorld Help
 
-# eWorld Help
+<!-- film -->
+![Ten seconds of eWorld Help: the word coffee typed in the search opens the guide for a spilled drink, with what to do now and when to stop and ask](about/flow.gif)
+
+A problem with your computer or phone? Fix it yourself.
+
+**[Open it](https://help.eworldq8.com/)** | [How it works](https://help.eworldq8.com/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 A help site for everyday computer problems, in English and Arabic: guides you can follow yourself, a search over them in either language, two questions that lead to the likely cause, and a form that writes an email for you.
 
-Live at [help.eworldq8.com](https://help.eworldq8.com). A link with `?lang=ar` opens the Arabic side, and the choice is kept on the next page.
-
-<p align="center"><img src="about/shot-en.webp" width="720" alt="The home page: Something broken? and a search box"></p>
+A link with `?lang=ar` opens the Arabic side, and the choice is kept on the next page.
 
 ## What is on it
 
@@ -50,19 +47,25 @@ The checks fail when a page is older than its content, when a string is missing 
 The phone number, WhatsApp, hours and address in `assets/data.js` are `null`, and they do not show until they are filled in. There are no prices on the site.
 
 <!-- about -->
-## About
+## The author
 
-A help site for problems with computers, phones and websites, with guides in Arabic and English you can follow yourself and two questions that lead to the likely cause. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. Every guide gives its steps in order and ends with when to stop and ask, because the wrong step can ruin what could still have been fixed.
+eWorld Help is the work of [Ali AlEnezi](https://3li.info) at eWorld, a senior security architect in Kuwait. [His other tools](https://github.3li.info/)
 
 <div dir="rtl">
 
-## عن الأداة
+## بالعربية
 
-موقع يساعدك في مشكلات الحاسوب والهاتف والموقع الإلكتروني، فيه أدلة بالعربية والإنجليزية تتبعها بنفسك وسؤالان يقربانك من السبب.
+<!-- film-ar -->
+![عشر ثوان من موقع المساعدة، تكتب كلمة قهوة في البحث فيفتح دليل السائل المنسكب، وفيه ما تفعله الآن ومتى تتوقف وتسأل](about/flow-ar.gif)
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
+مشكلة في الكمبيوتر أو الهاتف؟ حلها بنفسك.
 
-كتبت خطوات كل دليل بترتيبها، وفي آخره متى تتوقف وتسأل، لأن الخطوة الخطأ قد تتلف ما كان إصلاحه ممكنا.
+**[افتحها](https://help.eworldq8.com/)** | [شرحها](https://help.eworldq8.com/about/ar/)
+<!-- /film-ar -->
+
+موقع لمشكلات الحاسوب والهاتف والموقع الإلكتروني، فيه أربعة عشر دليلا تتبعها بنفسك وسؤالان يقربانك من السبب، وفي آخر كل دليل متى تتوقف وتسأل، لأن الخطوة الخطأ قد تتلف ما كان إصلاحه ممكنا.
+
+الموقع من عمل [علي العنزي](https://3li.info) في eWorld، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواته](https://github.3li.info/ar/).
 
 </div>
 <!-- /about -->
